@@ -1,0 +1,3162 @@
+\PassOptionsToPackage{table,dvipsnames}{xcolor}
+
+\documentclass[12pt,a4paper,openan ]{report}
+
+% ==============================================
+% PREAMBLE AND SETUP
+% ==============================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{colortbl}
+
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{makecell} 
+\usepackage{amssymb} 
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows, shapes.geometric}
+
+\usepackage[skins,breakable]{tcolorbox}
+
+\usepackage{etoolbox}
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, shapes.geometric}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{200B}{}
+
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{float}
+\newcommand{\abbr}[2]{%
+	\ifcsname used@#1\endcsname
+	#1%
+	\else
+	#1\footnote{#2}%
+	\expandafter\gdef\csname used@#1\endcsname{}%
+	\fi
+}
+% APA-like Citations with natbib
+\usepackage{natbib}
+
+% Hyperlinks
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+% Header and Footer Customization
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+
+
+
+\newcommand{\circleimage}[2][2cm]{%
+	\begin{tikzpicture}
+		\node[circle, draw=gray!50, line width=1pt,
+		minimum size=#1,
+		path picture={
+			\node at (path picture bounding box.center){
+				\includegraphics[width=#1,height=#1]{#2}};
+		}] {};
+	\end{tikzpicture}
+}
+
+
+
+\definecolor{headerblue}{RGB}{0,102,153}
+\definecolor{rowlight}{RGB}{230,240,250}
+\definecolor{rowwhite}{RGB}{255,255,255}
+
+% ==============================
+% ✅ ADDED: GLOSSARIES PACKAGE
+% ==============================
+
+
+% Numbering depth
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+% Remove chapter number prefix from figure/table numbers
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ... tes packages
+
+
+
+\usepackage{titlesec} % <-- AJOUTE ÇA ICI
+
+% ==============================
+% Chapter title design (English: "Chapter")
+% ==============================
+\newlength{\chaplabelwidth}
+
+\titleformat{\chapter}[display]
+{\normalfont}
+{%
+	\noindent
+	\begin{tikzpicture}[baseline=(t.base)]
+		\node[anchor=base west,font=\bfseries\large] (t) {\chaptername\ \thechapter};
+		\draw[line width=0.4pt] ([xshift=-0.7em,yshift=2.2ex]t.west) -- ++(0,1.6ex) -- ++(1.6ex,0);
+	\end{tikzpicture}%
+	\hspace{0.8em}%
+	\settowidth{\chaplabelwidth}{\textbf{\large\chaptername\ \thechapter}}%
+	\rule{\dimexpr\textwidth-\chaplabelwidth-1.8em\relax}{0.4pt}%
+}
+{1.2ex}
+{\bfseries\Huge}
+[]
+
+\titlespacing*{\chapter}{0pt}{0pt}{2.5ex}
+
+
+
+
+\begin{document}
+	\sloppy
+	
+	
+	
+	% ==============================================
+	% HEADER AND FOOTER CONFIGURATION
+	% This setup ensures the header/footer appears on EVERY page.
+	% ==============================================
+	\pagestyle{fancy}
+	\fancyhf{} % Clear all header and footer fields
+	
+	% --- HEADER ---
+	\fancyhead[C]{\small Place-Based Learning for Engaging Young Farmers in Smart Agriculture} % Centered header
+	
+	% --- FOOTER ---
+	\fancyfoot[L]{\chaptername~\thechapter} % Chapter name and number on the left
+	\fancyfoot[R]{\thepage} % Page number on the right
+	
+	\renewcommand{\headrulewidth}{0.4pt} % Adds a line under the header
+	
+	% This redefines the 'plain' style for chapter start pages to match the 'fancy' style
+	\fancypagestyle{plain}{%
+		\fancyhf{}%
+		\fancyhead[C]{\small Place-Based Learning for Engaging Young Farmers in Smart Agriculture}%
+		\fancyfoot[L]{\chaptername~\thechapter}% Chapter name and number on the left
+		\fancyfoot[R]{\thepage}% Page number on the right
+		\renewcommand{\headrulewidth}{0.4pt}%
+	}
+	
+	
+	% ==============================================
+	% TITLE PAGE
+	% ==============================================
+	\begin{titlepage}
+		\centering
+		\vspace*{3cm}
+		\Huge \textbf{Place-Based Learning for Engaging} \\[0.3cm]
+		\Huge \textbf{Young Farmers in Smart Agriculture} \\[4cm]
+		
+		\Large Presented by: \\[0.5cm]
+		\Large Madani Halla \& Asma Bouderbala \\[6cm]
+		
+		\vfill
+	\end{titlepage}
+	
+	\pagenumbering{roman}
+	
+	
+	
+	% ──────────────────────────────────────────────────────────────
+	% 2. ENGLISH
+	% ──────────────────────────────────────────────────────────────
+	\clearpage
+	\fancyfoot[L]{Abstract}
+	
+	\chapter*{Abstract}
+	\addcontentsline{toc}{chapter}{Abstract}
+	\markboth{Abstract}{Abstract}
+	
+	\noindent
+	This project aims to develop an intelligent mobile learning platform to support
+	young farmers in adopting smart agriculture practices through a Place-Based
+	Learning approach. This methodology combines local agricultural knowledge with
+	modern digital technologies to provide interactive and practical learning
+	experiences suited to the realities of farming in Algeria.
+	
+	\medskip
+	\noindent
+	The platform integrates several pedagogical approaches, including Active Learning
+	and Gamification, to strengthen farmers' motivation, participation, and sustained
+	engagement with educational content. It also relies on advanced technologies such
+	as the Internet of Things (IoT) and environmental sensors providing real-time
+	data, as well as an AI-powered smart assistant that delivers personalized
+	recommendations and feedback adapted to the farmer's location, crop type,
+	climatic conditions, and local agricultural practices.
+	
+	\medskip
+	\noindent
+	Furthermore, the platform encourages knowledge sharing and collaboration among
+	farmers, experts, and local communities through interactive activities, challenges,
+	and participatory learning mechanisms. By combining traditional agricultural
+	knowledge with scientific and technological innovation, this platform aims to
+	improve decision-making, facilitate the adoption of modern technologies, and
+	contribute to building a sustainable and participatory agricultural ecosystem
+	in Algeria.
+	
+	\vspace{0.5cm}
+	\noindent\textbf{Keywords:} Place-Based Learning, Smart Agriculture,
+	Gamification, Artificial Intelligence, Internet of Things, Mobile Learning,
+	Young Farmers, Algeria.
+	
+	% ──────────────────────────────────────────────────────────────
+	% 3. FRENCH
+	% ──────────────────────────────────────────────────────────────
+	\clearpage
+	\fancyfoot[L]{Résumé}
+	
+	\chapter*{R\'esum\'e}
+	\addcontentsline{toc}{chapter}{Résumé}
+	\markboth{Résumé}{Résumé}
+	
+	\noindent
+	Ce projet vise à développer une plateforme d'apprentissage mobile intelligente
+	pour aider les jeunes agriculteurs à adopter les pratiques de l'agriculture
+	intelligente à travers une approche d'Apprentissage par les Lieux
+	(Place-Based Learning). Cette méthodologie repose sur l'intégration des savoirs
+	agricoles locaux avec les technologies numériques modernes afin de proposer
+	des expériences d'apprentissage interactives et pratiques, adaptées aux réalités
+	de l'agriculture en Algérie.
+	
+	\medskip
+	\noindent
+	La plateforme intègre plusieurs approches pédagogiques, notamment l'Apprentissage
+	Actif et la Gamification, dans le but de renforcer la motivation des agriculteurs,
+	leur participation et leur engagement continu avec le contenu éducatif. Elle
+	s'appuie également sur des technologies avancées telles que l'Internet des Objets
+	(IoT) et des capteurs environnementaux fournissant des données en temps réel,
+	ainsi qu'un assistant intelligent basé sur l'intelligence artificielle qui délivre
+	des recommandations personnalisées et un retour adapté à la localisation du
+	fermier, au type de culture, aux conditions climatiques et aux pratiques agricoles
+	locales.
+	
+	\medskip
+	\noindent
+	De plus, la plateforme encourage le partage des connaissances et la collaboration
+	entre agriculteurs, experts et communautés locales à travers des activités
+	interactives, des défis et des mécanismes d'apprentissage participatif. En
+	combinant les savoirs agricoles traditionnels et les innovations scientifiques et
+	technologiques, cette plateforme vise à améliorer la prise de décision, à
+	faciliter l'adoption des technologies modernes et à contribuer à la construction
+	d'un écosystème agricole durable et participatif en Algérie.
+	
+	\vspace{0.5cm}
+	\noindent\textbf{Mots-clés~:} Apprentissage par les lieux, Agriculture
+	intelligente, Gamification, Intelligence artificielle, Internet des objets,
+	Apprentissage mobile, Jeunes agriculteurs, Algérie.
+	
+	% ==============================================
+	% TABLE OF CONTENTS
+	% ==============================================
+	\tableofcontents
+	\listoffigures
+	\listoftables
+	
+	
+	
+	
+	
+	
+	\chapter*{List of Abbreviations}
+	\addcontentsline{toc}{chapter}{List of Abbreviations}
+	\markboth{List of Abbreviations}{List of Abbreviations}
+	
+
+	\renewcommand{\arraystretch}{1.6}
+	\setlength{\tabcolsep}{12pt}
+	
+	\begin{tabular}{@{} p{2.5cm} p{10cm} @{}}
+		\toprule
+		\textbf{Abbreviation} & \textbf{Full Form} \\
+		\midrule
+		\textbf{AI}    & Artificial Intelligence \\
+		\textbf{API}   & Application Programming Interface \\
+		\textbf{ESP32} & Espressif Systems Microcontroller (Model 32) \\
+		\textbf{GDP}   & Gross Domestic Product \\
+		\textbf{IDE}   & Integrated Development Environment \\
+		\textbf{IoT}   & Internet of Things \\
+		\textbf{JSON}  & JavaScript Object Notation \\
+		\textbf{MQTT}  & Message Queuing Telemetry Transport \\
+		\textbf{PBL}   & Place-Based Learning \\
+		\textbf{PNDAR} & Programme National de D\'{e}veloppement Agricole et Rural \\
+		\textbf{RAG}   & Retrieval-Augmented Generation \\
+		\textbf{UI}    & User Interface \\
+		\textbf{UX}    & User Experience \\
+		\bottomrule
+	\end{tabular}
+
+
+	\clearpage
+	\pagenumbering{arabic}
+	
+	% ==============================================
+	% CHAPTER 1: GENERAL INTRODUCTION
+	% ==============================================
+	\chapter{General Introduction}
+	\label{chap:introduction}
+	
+	\section{Introduction}
+	\label{sec:introduction}
+	
+	\subsection{Context and Motivation}
+	\label{subsec:context}
+	
+	Agriculture is one of the most vital sectors for food security, rural employment, and economic development in Algeria, contributing between 12 and 14 percent of GDP and employing millions of workers in rural areas \citep{HadiSari2025, Selt2025}. However, the sector faces growing pressures: climate change is intensifying extreme weather events --- droughts, heat waves, and irregular rainfall --- that directly threaten yields and farming practices \citep{Bouchenaf2024}. At the same time, more than 60 percent of Algerian farmers are over 50 years old, raising urgent concerns about generational renewal \citep{HadiSari2025}. Smart agriculture, through the integration of IoT, artificial intelligence, and mobile applications, offers a promising response by enabling real-time field monitoring, resource optimization, and informed decision-making \citep{Ali2023, Krupa2024}. Yet its adoption remains limited, not for technological reasons, but because farmers lack relevant training, digital skills, and learning environments adapted to their local agricultural realities \citep{Yatribi2021, Cerjak2025}. Young farmers --- those under 35 --- represent a critical opportunity: they are more open to innovation and digital tools, and are natural drivers of the transition to smart agriculture \citep{Bouchenaf2024, Selt2025}. Supporting them requires not only access to technology, but learning platforms grounded in their real environments and specific needs.
+	
+	\subsection{Problem Statement}
+	\label{subsec:problem}
+	
+	As a typical example, a young farmer in El~Oued who wants to learn how to manage drip irrigation during a heat wave cannot find a training resource adapted to his soil type, his crop, his climate zone, and his language. Existing programs are generic, one-directional, and disconnected from daily farming practice \citep{LaoubiYamao2012a, Selt2025}. They do not account for the diversity of farmer profiles --- traditional, transitioning, or innovative --- nor for the specific agroclimatic conditions of each region. Beyond content relevance, existing solutions also fail at the level of engagement: a farmer who completes a training module once and finds no reason to return learns nothing that changes their practice. The absence of continuous feedback, practical application, and community interaction means that knowledge remains theoretical and disconnected from real field decisions. The central question that drives this work is therefore:
+	
+	\begin{quote}
+		\textit{How can place-based digital learning environments enhance young farmers' engagement in smart agriculture?}
+	\end{quote}
+	
+	\subsection{Our Contribution}
+	\label{subsec:contribution}
+	
+	This work addresses the above research question by proposing a place-based mobile learning platform for smart agriculture, designed specifically for young Algerian farmers. Our platform integrates three pedagogical approaches --- Place-Based Learning, Active Learning, and Gamification --- with two enabling technologies: an IoT sensor network for real-time environmental data, and a generative AI assistant for contextualized learning support. Place-Based Learning roots every learning interaction in the farmer's actual environment: their region, crop type, agroclimatic zone, and community knowledge, ensuring that content is always relevant and immediately applicable \citep{Yemini2025, Smith2002}. Active Learning structures the process around concrete agricultural tasks: diagnostic challenges triggered by IoT sensor data, decision quizzes adapted to current field conditions, and peer knowledge-sharing activities \citep{Kolb2015, Baker2012}. Gamification sustains engagement through points, streaks, daily challenges, IoT-triggered alerts, badges, and a regional leaderboard \citep{Sailer2017, Koivisto2019}. The AI assistant provides personalized feedback after each interaction, explaining agronomic rationale and suggesting concrete follow-up actions adapted to the farmer's local context \citep{Piardi2024}. Together, these components form an integrated learning ecosystem connecting the farmer, the peer community, the AI assistant, and the IoT sensor network in a continuous loop: situation detection, challenge generation, active engagement, feedback, and progress tracking.
+	
+	\subsection{Thesis Organization}
+	\label{subsec:organization}
+	
+	We start in Chapter 2 by analyzing the agricultural context in Algeria and establishing the profiles and needs of Algerian farmers, identifying the main barriers to smart agriculture adoption. Chapter 3 presents the theoretical foundations of our approach, reviewing the literature on Active Learning, Gamification, Place-Based Learning, and digital technologies for agriculture. Chapter 4 describes the design of our platform, translating the theoretical framework into concrete pedagogical, functional, and technical decisions.
+	% ==============================================
+	% CHAPTER 2: AGRICULTURAL CONTEXT
+	% ==============================================
+	\chapter{Analysis of the Agricultural Context and Farmers' Profiles in Algeria}
+	
+	\section{Introduction}
+	Agriculture is a vital sector for Algeria's economy. It also helps with food and jobs for people who live in the countryside. Even though Algeria still gets a lot of money from oil agriculture is one of the important areas for the country. It helps millions of people. It helps Algeria not have to import as much food from other countries \citep{Bouchenaf2024,Selt2025}.
+	
+	Over the twenty years Algeria has tried to improve farming by spending money and starting programs to help farmers. These efforts have worked in some areas like growing vegetables, fruits and dates. Algeria has also done well with milk and farming in the Sahara desert. However there are still problems that make it hard for farmers to do their job. These problems include not having water, weird weather and not having the right tools and technology\citep{HadiSari2025,Selt2025}.
+	
+	Beyond quantitative indicators, the agricultural sector in Algeria is fundamentally shaped by the diversity of the people who work within it. Algerian farmers differ substantially in age, years of experience, educational background, resource endowment, and openness to change. This heterogeneity has direct implications for how agricultural knowledge is acquired and how technological transitions are managed. This is important because it affects how farmers learn and how they deal with change. It also affects what kind of help they need.
+	
+	Against this backdrop, this chapter examines the current state of Algerian agriculture and the profiles of the farmers who constitute it. The analysis aims to identify what structural conditions, learning practices, and technological constraints shape farmers' capacity to engage with smart agriculture, and to derive the requirements that any effective support system must address.
+	
+	\section{Agricultural Context and Farmers' Profiles}
+	
+	\subsection{Current Situation of the Agricultural Sector}
+	
+	
+	Here, a brief introduction of the agricultural sector in Algeria, including its economic and social importance, was presented. Like the oil and gas sector, agriculture is supposed to be a complement to the Algerian economy, as illustrated in in Figure \ref{fig:agriculture_gdp}. In recent statistics, it had a contribution of between 6.6 percent in 2008 and 13 percent in 2020 and 2023 to \abbr{GDP}{Gross Domestic Product (Produit Intérieur Brut)} in Algeria. 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{agriculture_gdp.png} 
+		\caption{Contribution of Agriculture to Algeria's GDP (2000–2023).}
+		\small Source: Hadi and Sari (2025), based on Central Bank of Algeria data
+		\label{fig:agriculture_gdp} 
+		\
+	\end{figure}
+	
+	
+	The fact that the sector's share of the economy may seem quite small at first glance when compared with other sectors, nonetheless, it reveals that agriculture holds a strategic role in the provisioning of rural livelihoods and in the development of the territory \citep{HadiSari2025,Selt2025}.
+	As far as production is concerned, Algeria has a diversified agricultural output, for example, fruits and vegetables, dates, and milk. Nonetheless, higher diversity of production is not automatically translated into becoming self-sufficient. The country is still largely reliant on importing various essential foodstuffs, particularly cereals and somewhat also legumes. That reliance on imports exposes the food system to fluctuations of world prices and also to the risk of supply chain disruptions \citep{Bouchenaf2024, HadiSari2025}.
+	Another major recent trend is the gradual geographical shifting and movement of agricultural activities down to the south. Areas such as El Oued and El Mniaa have recorded increased production of strategically important crops like potatoes, tomatoes, cereals, and dates. Such developments is an indicator showing that the sector is flexible and mobile in setting new poles of production despite climatic harshness. 
+	
+	Nevertheless, the agricultural performance in Algeria is still strongly subjected to the rainfall variability, water availability, public support policies, and the overall quality of infrastructure (irrigation networks, storage facilities, logistics, etc.). They still provide the productivity baseline, and stability baseline, thus partially explain why modernization is increasingly presented as a necessity rather than an option. In this respect, smart agriculture technologies and a more data-driven approach in agriculture is heralded as a potentially viable way forward to enhance resilience, resource efficiency (mainly water), and long-term sustainability. 
+	
+	
+	
+	
+	
+	\subsection{Challenges of Transition to Smart Agriculture}
+	In this section, there is an analysis related to smart farming in Algeria and the primary challenges. This shift not only seeks to enhance productivity, conserve water, and ensure food security; it also implies adaptation to local conditions.
+	
+	We identify cost as a key barrier because advanced technologies, including sensors and irrigation systems, require the investment of substantial capital and technical expertise that is not often available among farmers \citep{Bouchenaf2024}.
+	
+	Algeria also has different types of agricultural ecosystems, such as coastal, highland, and desert areas. This means that the soil, climate, and water availability are all different. As a result, each region requires adaptation of technological solutions, making implementation more difficult \citep{Bouchenaf2024}.
+	
+	We also point out that there aren't any support systems, like training and advisory services, that would make farmers less likely to use new technologies \citep{HadiSari2025, Selt2025}.
+	Social problems, such as not wanting to change or not knowing something, can also make it harder to adopt. Smart farming solutions can be tailored to the needs of farmers and the conditions in their area to make sure they last.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{challenges.png} 
+		\caption{Challenges of Transition to Smart Agriculture.}
+		\label{fig:challenges_smart_agriculture}
+	\end{figure}
+	
+	
+	\subsection{Limitations of the Current Agricultural Model}
+	
+	Despite considerable public investment, agriculture in Algeria is confronted with a number of problems. Most practices are traditional ones using primary focus on land expansion and increase in input rather than aim at raising productivity or better coordination among actors in the sector \citep{Selt2025}.
+	
+	One main problem is the great fluctuation in the agricultural production, especially cereals that are extremely dependent on weather despite government efforts. Consequently, the supply of food becomes very uncertain from one year to another \citep{HadiSari2025}.
+	
+	Another problem causing inefficiencies and food wastage particularly in high production areas such as El Oued \citep{Bouchenaf2024} is the weak post-harvest and distribution chain including poor storage, transport and market organization.
+	
+	Besides, Algeria is still heavily dependent on imports of staple foods like cereals, oils, and sugar, revealing that local production is not capable of ensuring complete food security \citep{Bouchenaf2024, HadiSari2025}.
+	
+	Lastly, the current model underestimates local and traditional farming systems in particular oasis agriculture. These systems are usually neglected in modernization policies even though they have great environmental and social value. A more tailored, region-specific approach is required \citep{Selt2025}.
+	
+	\subsection{Demographic Characteristics}
+	
+	At this stage, we examine the characteristics of Algerian farmers and the main consequences of those characteristics on the agricultural area. In fact, it is found that more than 60 percent of farmers are at or over 50 years old, such a number makes us quite worried about labor supply and generational renewal in the future \citep{HadiSari2025}. The Algerian farming population is characterised by a significant ageing trend; youth farmers aged 30 or below account for only about 7 percent of the total, which raises major concerns about generational renewal in the sector \citep{HadiSari2025, Selt2025}. Such a demographic imbalance is slowing down the spreading of technology and is getting worse due to the migration of young generations from rural to urban. The state has set up loan programs for youth farmers (19, 35 years old), but monetary help is not enough without technical training and land availability \citep{Bouchenaf2024}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{Age_Distribution.png} 
+		\caption{Age Distribution of Farmers in Algeria}
+		\vspace{2mm}
+		\small Source:Adapted from Hadi and Sari (2025) and Selt (2025)
+		\label{fig:age_distribution}
+	\end{figure}
+	From the figure \ref{fig:age_distribution} uploaded by Ali Daoudi one can see that the age distribution is presented and the ages of the farmers are illustrated very clearly. Although there are some young farmers, largely, the majority still belong to the older segment. This means that while it is very necessary to attract younger generations, it is equally important to encourage exchanges of knowledge between the farmers.
+	Moreover, the knowledge backgrounds of the farmers may differ to a great extent; some of them mainly rely on getting experience from farming, while others may even have formal education and digital skills. Such a mixed group necessitates different training and support methods rather than the same method for all.
+	Finally, we understand that the development of agriculture relies not only on economic issues but also on demographic and social factors that need to be included in the future policies.
+	
+	
+	\subsection{Typology of Farmers}
+	\label{subsec:typology-farmers}
+	Not all Algerian farmers work the same. There are differentials among farmers regarding their years of experience, resources available to them, willingness to embrace change, and ability to employ technology. From the understanding that farmers are not a homogenous group - combined with the context of agriculture in Algeria - three major profiles exist for farmers: traditional, transitioning, and innovative \citep{Keshavarz2010,Bouchenaf2024,HadiSari2025,Selt2025}.
+	
+	
+	\begin{table}[H]
+		\centering
+		\caption{Typology of Farmers in Algeria}
+		\label{tab:farmer_typology}
+		\begin{tabular}{p{3cm} p{5cm} p{4cm} p{4cm}}
+			\toprule
+			\textbf{Farmer type} & \textbf{Main characteristics} & \textbf{Relationship to innovation} & \textbf{Main needs} \\
+			\midrule
+			Traditional farmer & Relies mainly on inherited knowledge, local experience, and familiar practices. Usually works with limited resources and prefers low-risk decisions. & Often cautious toward new technologies because of cost, limited access, or lack of support. & Simple and practical guidance, trust-building, and support adapted to local realities. \\
+			
+			Transitioning farmer & Combines traditional methods with some modern practices such as drip irrigation, greenhouse cultivation, or improved inputs. Open to change, but gradually. & Interested in innovation, but adoption depends on visible results, affordability, and relevance. & Practical training, field demonstrations, and accessible solutions that clearly improve performance. \\
+			
+			Innovative farmer & More market-oriented and willing to experiment with modern tools, mechanization, digital solutions, and improved irrigation systems. & Actively seeks improvement and is more ready to adopt new technologies and approaches. & Advanced technical support, easier access to finance, better market links, and stronger infrastructure. \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.2cm}
+	\end{table}
+	Algerian farmers do not constitute a homogeneous group. They differ substantially in terms of productive resources, technical expertise, risk tolerance, and receptiveness to innovation. Treating them as a uniform category would obscure these differences and lead to undifferentiated support strategies that fail to address their specific needs. For this reason, the analysis adopts a typological approach that recognizes the diversity of farmer profiles and their distinct implications for agricultural training design \citep{Bouchenaf2024,HadiSari2025,Keshavarz2010,Selt2025}.
+	
+	
+	\subsection{Focus on Young Farmers}
+	
+	
+	Young farmers will be the backbone of future agriculture in Algeria. Their contribution is vital not only to increase production, modernization, and environmental and technology adaptation but also for switching to digital tools and innovative farming \citep{Bouchenaf2024, Selt2025, HadiSari2025}.
+	
+	However, barriers are numerous such as young people's limited access to land, water, financing, and well-established markets. They also tend to opt for urban jobs since those are considered as more secure and attractive which results in lowering of farming career interest.
+	
+	The government rolled out support schemes like subsidy and loan adis for youth farmers over 18 years age, and long term credit program to those aged from 19 to 35 \citep{HadiSari2025}. There are other such schemes which help youth participation in agriculture \citep{Bouchenaf2024}.
+	
+	On the other hand, financial backing by itself is not adequate. Young farmers require also training, technical assistance, access to technology, and a nurturing environment to thrive and meaningfully contribute to the agricultural sector \citep{Bouchenaf2024, Selt2025, HadiSari2025}.
+	
+	\subsection{Farmer Needs in Smart Agriculture}
+	\label{sec:farmer-needs}
+	
+	Understanding who the farmers are is inseparable from understanding what they need. 
+	Based on the profiles and constraints identified in the previous section, we 
+	identify four categories of needs that any smart agriculture support system must 
+	address to be effective in the Algerian context.
+	
+	\paragraph{Access to Relevant and Localized Information}
+	Farmers need agronomic guidance that reflects their actual conditions --- their 
+	crop type, climate zone, soil characteristics, and seasonal calendar. Generic 
+	national-level recommendations are rarely actionable at the farm level 
+	\citep{LaoubiYamao2012a, Selt2025}.
+	
+\paragraph{Practical Decision Support}
+	Beyond information, farmers need tools that help them make concrete decisions: 
+	when to irrigate, how to respond to a detected pest, how to adjust fertilization 
+	based on soil readings. This requires not only data but contextualized 
+	interpretation \citep{Ali2023, Krupa2024}.
+	
+\paragraph{Continuous Learning Opportunities}
+	Farmers need learning environments that fit into their daily agricultural routine 
+	rather than requiring them to attend formal training sessions. Short, 
+	practice-oriented, and progressively structured activities are better suited to 
+	their time constraints and learning preferences \citep{Kolb2015, Roberts2006}.
+	
+	\paragraph{Community and Peer Knowledge Exchange}
+	Farmers, and young farmers in particular, learn significantly from peers operating 
+	in the same agroclimatic zone. Structured channels for sharing field observations, 
+	validating local practices, and transmitting traditional knowledge are identified 
+	as critical components of an effective support system \citep{HadiSari2025, Selt2025}.
+	 
+	 Figure \ref{fig:farmer needs} Conceptual relationship between Algerian farmer constraints and smart agriculture support needs
+	 
+	 \begin{figure}[H]
+	 	\centering
+	 	\includegraphics[width=0.8\textwidth]{farmer-needs.png} 
+	 	\caption{Farmer Needs and the Proposed Smart Agriculture Support System.}
+	 	\vspace{2mm}
+	 	\small Source:Adapted from Hadi and Sari (2025) and Selt (2025)
+	 	\label{fig:farmer needs}
+	 \end{figure}
+	 
+	 
+	 
+	\section{Learning Practices and Farmers' Needs}
+	
+	\subsection{Current Learning Methods}
+	
+	Traditional delivery of agricultural knowledge in Algeria is mainly through state extension services, especially under  (\abbr{PNDAR}{Programme National de Développement Agricole et Rural}) which was launched in 2000 and included supervision, technical guidance and training \citep{LaoubiYamao2012a}. Technical institutes and research bodies also constituted this system but became overwhelmed quite fast with program scale \citep{Selt2025}.
+	
+	Besides that, farmers use different sources like fairs, suppliers, and self-learning also. Nevertheless, the whole system is fragmented and ineffective in fulfilling farmers' requirements fully \citep{Selt2025}.
+	
+	\subsection{Limitations of Learning Methods}
+	
+	Training and education of Algerian farmers still have many weaknesses and are lacking in many aspects. We see that farmers, in general, are poorly educated, the programs for their training are still not enough, and the services for their extension are quite weak. Besides, monitoring and evaluation activities are hardly being carried out. Also, complicated bureaucratic procedures make it difficult for farmers to access support programs \citep{ LaoubiYamao2012a}.
+	
+	Besides, we noticed that farmers hardly ever contribute to the designing of farm programs, also, collaboration between universities, research centres and farmers is very weak resulting in a big barrier to innovation transfer \citep{Selt2025, LaoubiYamao2012a}.
+	
+	On one side, we see reforms in research associated with management being fragmented, and the link between agriculture, technology, and socioeconomics is pretty weak \citep{Bouchenaf2024}. But on the other hand, technical schools are hit by a long-term lack of both human and material resources \citep{Selt2025}.
+	Besides, we find that a large proportion of farmers, more than 60 percent of the agricultural population, are aging and this makes training an even more crucial issue since it is one of the major factors of generational renewal \citep{HadiSari2025}.
+	
+	Lastly, it is worth mentioning that tight financial conditions especially in rural areas adversely impact the farmers' capability to access educational opportunities and the latest innovations.
+	
+	
+	\subsection{Learning Needs}
+	
+	\paragraph{Contextualized Content}
+	we analyze the importance of contextualized learning in agriculture. We emphasize that training programs must be adapted to the local and regional specificities of Algeria including water scarcity, soil conditions, and climate risks\citep{LaoubiYamao2012a, Selt2025}. We also indicate an apparent need to reinforce the institutional support alongside the legal frameworks concerning contextualized agricultural learning to make such training more effective. 
+	
+	\paragraph{Practice-Oriented Learning}
+	
+	We observe that practice-oriented learning is essential for improving farmers’ skills. Hands-on training, combined with support mechanisms such as land access, financial services, crop insurance, and agricultural banking, can significantly improve productivity \citep{LaoubiYamao2012a}. 
+	Modernization of agriculture in places such as the Sahara in this light through the modernization of agriculture utilizing digital technologies seems central to promoting food security\citep{Bouchenaf2024}. Besides, we highlight the role of extension services in ensuring knowledge transfer between research stations and farmers\citep{HadiSari2025}. 
+	
+	\paragraph{Integration of Local Knowledge}
+	Lastly, the importance of incorporating traditional knowledge with modern scientific approaches is emphasized. Traditional farming systems in various local areas like mountainous and oasis regions help in environmental sustainability and biodiversity conservation. So, it is our final belief that enhancing local production systems and encouraging local consumption are the main ways towards the sustainable development of agriculture \citep{Selt2025, LaoubiYamao2012a}.
+	
+	
+	
+	
+	\section{Technological Accessibility and Existing Solutions}
+	\label{sec:tech_access}
+	
+	\subsection{Access to Technological Equipment}
+	Access to fundamental digital technologies continues to rise in rural areas where mobile phone and internet connectivity are getting widespread along the lines of Moroccan context \citep{Yatribi2021}. This makes a decent base in the development of digital agriculture tools.
+	
+	Nonetheless, the majority of small-scale farmers have limited access to top-tier technologies such as drones, sensors, and precision irrigation systems due to high costs and technical requirements.
+	\subsection{Use of Digital Technologies}
+	
+	There is a big difference between the use of digital tools for personal purposes and their use for professional farming. Although access to and use of smartphones is widespread, their use in farm management is still challenging. Basic tools like weather applications are the easiest to adopt but advanced technologies require continuous training and support \citep{Yatribi2021}.
+	
+	On top of that, technology providers often have to accompany farmers after the initial deployment since it becomes clear that digital agriculture is not just a product but an ongoing service that requires training and guidance \citep{Yatribi2021}.
+	
+	
+	\subsection{Technological Limitations}
+	
+	To analyze the barriers to adoption, \textbf{we synthesize} in Table \ref{tab:constraints} the main constraints identified in a key study on the region \citep{Yatribi2021}. These results show that the most significant barriers are often human and structural, rather than strictly technical.
+	
+	% --- TABLE 2.1: Synthesis of Constraints ---
+	\begin{table}[H]
+		\centering
+		\caption{Synthesis of Key Constraints to Agricultural Technology Adoption}
+		\label{tab:constraints}
+		\begin{tabular}{l p{0.5\textwidth} c}
+			\toprule
+			\textbf{Constraint} & \textbf{Description of Constraint} & \textbf{Frequency} \\
+			\midrule
+			Farmer's Age & Resistance to change can be observed in older farmers who are not only more attached to traditional practices but also tend to be very cautious when it comes to taking risks.. & 8/8 \\
+			\addlinespace % Adds a little space between rows
+			Low Perceived Utility & Farmers are not often convinced about the economic return on investment. This financial gain has to be shown to them. & 6/8 \\
+			\addlinespace
+			Education Level & A low level of education can make it difficult to understand the technical aspects and long-term benefits of innovations. & 6/8 \\
+			\addlinespace
+			Farm Size & Many technologies (like drones) are only profitable and justified on large areas, making them unsuitable for the majority of small farms. & 6/8 \\
+			\addlinespace
+			Dependence on Aid & Farmers tend to wait for state subsidies before investing, which slows down the spontaneous adoption of technologies. & 5/8 \\
+			\addlinespace
+			Regulation & Regulatory constraints, such as strict import procedures for drones or the lack of a public network for \abbr{IoT}{Internet of Things}, hinder commercialization. & 5/8 \\
+			\bottomrule
+		\end{tabular}
+		
+	\end{table}
+	Source: Adapted by the author from \citep{Yatribi2021}
+	
+	As the table highlights, human factors are predominant. The age and perceived utility are mentioned by almost all the experts interviewed, indicating that the farmer's psychological and economic perspective is at the heart of the problem.
+	
+	\subsection{Existing Agricultural Applications}
+	
+	Despite existing challenges, several modern agricultural technologies are already being applied in Algeria and the region.
+	
+	For example, the ``Ennahda project'' uses smart irrigation technologies to improve agriculture in desert areas \cite{KettafZeghoudi2025}. Another study \cite{Tria2020} highlights post-harvest innovations such as hermetic storage and low-cost cooling solutions like evaporative cooling (e.g., the Zeer pot) and CoolBot systems, which are well adapted to small farms.
+	
+	In addition, renewable energy---especially solar power---is increasingly used in agriculture. Solar panels installed on farms can supply irrigation pumps and greenhouse systems, reducing electricity costs and improving sustainability.
+	
+	A relevant example is the  \abbr{MG-FARM }{Smart farm project in Cherchell, Algeria (LEAP-RE)}  \cite{LEAPRE2025}, which uses solar energy to achieve partial energy independence and power its agricultural equipment.
+	% --- FIGURE 2.1: MG-FARM Image ---
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{MG-FARM.png} 
+		\caption{Use of solar panels at the MG-FARM smart farm in Cherchel, Algeria \citep{LEAPRE2025}.}
+		\label{fig:mg_farm}
+	\end{figure}
+	
+	\subsection{Limitations of Existing Solutions}
+	\label{subsec:Limitations of Existing Solutions}
+	
+	Many agricultural technologies exist but that doesn't necessarily lead to their adoption. One of the major limitations is the scale mismatch issue, as numerous technologies are designed for large farms, leaving small farmers who are the majority in the sector out \citep{Yatribi2021}.
+	
+	Besides, post-harvest techniques are still traditional in Algeria and quite inefficient, which results in significant losses despite the presence of effective solutions \citep{Tria2020}. Ultimately, adoption depends largely on the farmer's perception of economic benefits; they tend to adopt technologies only when it is clear that they will lead to financial gains \citep{Yatribi2021}.
+	
+	\section{Global System Diagnosis}
+	we synthesize the main constraints that affect the adoption of smart agriculture in Algeria are synthesized. The main constraints to accelerated adoption of smart agriculture in Algeria are farmer, learning, technology, and collaboration related and are intertwined.
+	
+	\subsection{Farmer-related Constraints}
+	
+	On analyzing the constraints that relate to farmers it is observed that they do not only relate to financial aspects. Many of the farmers, predominantly the older ones exhibit a low level of literacy and the use of digital technologies is impossible without help \citep{Satpathy2025, Yatribi2021}. 
+	
+	
+	Beyond financial constraints, psychological and socio-cultural factors constitute a distinct category of adoption barriers. Low self-efficacy and distrust toward unfamiliar technological systems reduce farmers' motivation to engage with digital tools  \citep{Cerjak2025}. 
+	
+	Financial constraints represent a major structural barrier to technology adoption. The acquisition of precision agriculture equipment — including soil sensors, drone systems, and automated irrigation infrastructure — requires capital investments that remain beyond the reach of the majority of small-scale farmers. Furthermore, public subsidy schemes are frequently fragmented in their design and administratively complex to access, which disproportionately disadvantages smallholders relative to larger commercial operations\citep{Adjemi2026, Tria2020}. 
+	
+	Cultural attachment to established agricultural practices — reinforced by risk aversion, the absence of locally visible success cases, and the perceived threat of crop failure — further limits openness to change \citep{Keshavarz2010, Satpathy2025}.
+	
+	\subsection{Learning-related Constraints}
+	
+	
+	Existing agricultural learning systems in Algeria exhibit several structural weaknesses that limit their effectiveness. Extension programs tend to rely on unidirectional transmission models that position farmers as passive recipients of information rather than active participants in knowledge construction  \citep{Habanyati2025}.
+	
+	Their reach is further constrained by weak institutional capacity, inadequate infrastructure, and insufficient follow-up support. While digital learning platforms could theoretically expand access to agricultural knowledge, their adoption in rural contexts remains limited by low levels of digital literacy, unreliable internet connectivity, and a general lack of trust in remote, non-personalized learning modalities \citep{Cerjak2025}. 
+	
+	Moreover, it appears that the material used in training is hardly ever customized to the agricultural conditions of the areas in question, for example, water shortage and climate change.
+	
+	
+	
+	\begin{figure}[htbp]
+		\centering
+		
+		\begin{tikzpicture}
+			
+			\node[draw, rounded corners, align=center, minimum width=5cm, minimum height=1cm] (a) {Low level of education};
+			
+			\node[draw, rounded corners, align=center, minimum width=5cm, minimum height=1cm, below=0.8cm of a] (b) {Lack of training programs};
+			
+			\node[draw, rounded corners, align=center, minimum width=5cm, minimum height=1cm, below=0.8cm of b] (c) {Low use of e-learning tools};
+			
+			\node[draw, rounded corners, align=center, minimum width=5cm, minimum height=1cm, below=0.8cm of c] (d) {Lack of technical guidance};
+			
+			\draw[->] (a) -- (b);
+			\draw[->] (b) -- (c);
+			\draw[->] (c) -- (d);
+			
+		\end{tikzpicture}
+		
+		\caption{Key learning constraints affecting farmers’ adoption of digital agriculture}
+		\label{fig:learning_constraints}
+		
+		\vspace{2mm}
+		\small Source: Adapted from Satpathy et al. (2025) and Yatribi (2021)
+		
+	\end{figure}
+	
+	
+	
+	As illustrated in Figure \ref{fig:learning_constraints},
+	
+	We point out that working together with farmers, researchers, and advisors is a better way of sharing knowledge and getting new things accepted
+	\citep{Legein2022}.
+	
+	\subsection{Technological Constraints}
+	
+	We examine the extent to which technological barriers hinder the adoption of smart farming. We note that other rural areas lack suitable infrastructure for example, network coverage as well as electricity stability are still major issuesl \citep{Cerjak2025}. 
+	
+	We have also observed that high costs for technologies are significant obstacles to farmers\citep{Yatribi2021}. Also, we point out that many imported technologies are maladapted to local conditions, especially in arid environments, undermining their effectiveness and reducing farmers’ trust.\citep{Habanyati2025}. 
+	
+	Lastly, we stress that incorporating technology necessitates long-term adjustment and new ways of managing, which are quite challenging to carry out amidst economic uncertainty. \citep{Legein2022}.
+	
+	\subsection{Collaborative Constraints}
+	
+	Collaborative limitations within the agricultural ecosystem are analyzed. 
+	
+	Coordination between stakeholders, including the ministries, research institutions, and the extension services, remains weak, resulting in fragmented governance, and duplication of efforts.  \citep{Adjemi2026, McWherter2025}. 
+	
+	While there are national strategies in place, local-level implementation of these strategies is still limited mainly because of lack of finance and institutional capacity\citep{LaoubiYamao2012a, Tria2020}. Also, red tape and absence of investment frameworks are some of the factors that turn private sector away from getting involved \citep{Yatribi2021}. 
+	
+	Finally, collaboration, according to us, requires continuous interaction and feedback and takes the form of participatory designs with the farmers. All policies and technologies designed may fail to result in a sustainable impact.
+	\section{Our Mission and Proposed Approach}
+	
+	\subsection{Main Identified Limitation}
+	Through this chapter we have looked at the situation of agriculture in Algeria today. Not only technological changes but also human, organizational and behavior issues together constitute the main problems of agriculture in Algeria.
+	
+	It is revealed that in spite of the significant evolutionary phases that agriculture has undergone, from the traditional common ways to the modern and digitalized systems, the embrace of advanced technologies is still considerably low. More advanced solutions such as \abbr{IoT}{Internet of Things} systems, sensors, and data-driven tools are still not widely adopted. 
+	
+	We identify several key barriers, including high costs, lack of technical skills, and lack of relevant support systems. We also demonstrate the presence of a digital divide between categories of farmers. 
+	
+	In addition, we hold that psychological factors are vital in technology adoption. Lack of trust, fear of risks, and loyalty to old methods contribute to resistance to changes among farmers. 
+	
+	So we end up thinking, that primary constraint is not only the issue of availability of technologies, but also how complicated it is for the farmers to adopt these technologies in their actual environments.
+	
+	\subsection{Project Objective}
+	Based on the identified limitations, we define the main objective of this project as the design and development of an intelligent system that supports farmers in adopting smart agriculture practices.
+	
+	We aim to enhance knowledge acquisition, improve decision-making, and facilitate the integration of modern technologies in a simple, practical, and accessible way.
+	
+	\subsection{Approach Justification}
+	We adopt a learning-centered and user-centered approach, as we observe that technology adoption depends on multiple factors, including technical, economic, and psychological dimensions.
+	
+	We emphasize that adoption is not a linear process, but rather a gradual evolution influenced by farmers’ perceptions, skills, and experience. Therefore, providing technological tools alone is insufficient.
+	
+	The proposed approach is grounded in a dual concern for adoption enablers and adoption barriers.
+	The platform is designed to strengthen farmers' perceived usefulness of digital tools, enhance ease of use, and lower access thresholds, while simultaneously reducing the psychological and structural barriersnamely .
+	
+	Place-Based Learning serves as the connecting principle: by anchoring every learning interaction in the farmer's actual local environment, it ensures that agricultural knowledge is not only technically accessible but experientially meaningful, thereby supporting gradual and sustainable adoption \citep{Smith2002,Yemini2025}.
+	
+	\subsection{Proposed Solution: Place-Based Learning for Smart Agriculture}
+	We propose to base our solution on the idea of Place-Based Learning learning through engaging with real agricultural environments.
+	
+	Thus farmers can get expert advice most suitable for their local conditions weather, soil, the resources at hand. We use digital tools to come up with solutions and tips just for the particular farmer's situation and environment.
+	
+	We are also promoting dialogue among farmers, experts, and the system as a way to exchange knowledge and learn together.
+	
+	\subsection{Integration with Smart Agriculture}
+	Our learning process is integrated with smart agricultural technologies, such as mobile applications, data analysis tools, and even \abbr{IoT}{Internet of Things} devices.
+	
+	Our goal is to develop a platform enabling farmers to get immediate data, personalized recommendations, and decide wisely. Bringing them together guarantees that the training is essentially tied up with the farming practices.
+	
+	\subsection{Solution Vision}
+	We imagine a digital platform where farmers, experts and the latest technologies are all connected in one ecosystem.
+	
+	It is a platform for supporting continuous learning, knowledge exchange, and data-driven agriculture. We want to bring smart agriculture within reach of small- and medium-scale farmers in particular.
+	
+	\subsection{Project Contribution}
+	This project mainly combines Place-Based Learning with smart agriculture technologies, which is its main contribution.
+	
+	We come up with an original method that links the old ways of understanding and the new digital tools. Also, we create a system tailored for Algeria by considering the difficulties of the area, the needs of the users, and the behaviors that lead to technology use.
+	\section{Conclusion}
+	
+	In this chapter, the current state of the agricultural sector in Algeria has been analyzed. This is an analysis of the challenges regarding adoption of smart agriculture technologies. 
+	
+	Despite the economic importance of the sector and various recent developments, a number of constraints have been observed to continue limiting its performance. The farmer’s related constraints include the low literacy levels among many potential farmers, financial constraints, and psychological constraints, while the learning-related constraints are the linear nature of the training system of the sector and the lack of localized content. 
+	
+	On top of that, we have pointed out technological limitations such as expensive prices, poor infrastructure, and the absence of locally adapted solutions, as well as those related to collaboration due to the weak coordination between stakeholders.
+	
+	From this overall observation, we figure out that the implementation of smart farming should not be mainly focused on technological breakthroughs. On the contrary, it needs a blended way of looking at humans, education, technologies, and the whole structure.
+	
+	Thus, in the forthcoming chapter, a solution using Place-Based Learning will be presented by us, which intends to tackle the above problems by offering a context-aware, user-centered, and accessible system to farmers.
+	
+	
+	
+	\chapter{Active and Playful Digital Learning for Smart Agriculture}
+	
+	\section{Introduction}
+	The section looks at interactive and experiential learning approaches for Smart Agricultural Transition. 
+	The integration of advanced technologies like (IoT),AI, and data analytics is revolutionizing agricultural production systems and decision-making processes    \citep{Wolfert2017}.
+	But alone, technological infrastructure is not enough to guarantee successful implementation. The technological infrastructure is, therefore, insufficient to ensure effective implementation, and farmers must be able to interpret data and make appropriate decisions and take action to match actual field realities instantly.For instance, if a moisture sensor in the soil registers water stress, the farmer should, apart from acknowledging the warning, also check means of alleviating the factors in the environment that caused the water stress before carrying out irrigation.
+	Therefore, this work takes the experiential and active learning point of view, going hand in hand with the principles of \citep{Kolb2015} and \citep{Roberts2006}. They stress that learning with meaning comes along with experience, reflection, grasp of concepts, and their use in practice. 
+	
+	Hence, Smart Agriculture mustn't be taught following the same traditional lecture-based methods. Changing to more learner-centered ones and digitally-supported that promote engagement, problem solving, and technology dissemination should be the way forward.
+	
+	\section{Limitations of Traditional Learning and Evaluation}
+	
+	\subsection{Limits of Knowledge-Based Evaluation}
+	
+	Observation shows that traditional agricultural education mainly relies on written examinations and summative assessments. These approaches hardly measure practical competencies and adaptive problem-solving knowledge required in precision agriculture systems. 
+	
+	According to \citep{Biggs1996} when assessment systems emphasize memorization rather than application, students tend to adopt surface as opposed to deep learning strategies. This results in learners concentrating on reproducing information rather than interpreting and applying the knowledge acquired. 
+	
+	This drawback is quite obvious in routine agricultural activities.For instance, a student who can accurately describe the nutrient management formulas during the exam might hardly ever be able to interpret real-time soil sensor data or figure out how to adjust the application levels of fertilizer on the field.
+	Research in the area of agricultural education has revealed that active learning strategies are more effective than traditional lectures in terms of resulting in increased retention, a deeper understanding of the concepts, and higher levels of student motivation \citep{Baker2012, Nwike2024}.
+	Precision agriculture is about making instant decisions relying on a continuously growing stream of data \citep{Gebbers2010}.
+	Therefore, knowledge-only assessment systems are inadequate for preparing students to work in Smart Agriculture environments.
+	
+	
+	\subsection{Lack of Practical Competency Development}
+	
+	Additionally, we talk about the inefficiency of the development of operational skills in the conventional teaching models.
+	
+	Precision agriculture requires the skills of a good doer, a technically confident person, and a cross-disciplinary questioner. These are GPS machinery calibration, satellite image analysis, irrigation system adjustment, and yield forecast model interpretation \citep{SoumAyache2025}.
+	
+	As we already mentioned, a survey in Algeria wonderfully demonstrated that 87 percent of the agricultural engineers are not new to the concept of precision agriculture, however, only 19.7 percent have been involved in actual precision agriculture projects \citep{SoumAyache2025}.
+	
+	The crux of the matter here is that these results demonstrate a major gap in students' learning knowing the theory versus doing the practice.
+	
+	Take variable-rate irrigation, for instance. Grasping its concept is a totally different ball game than setting up irrigation software that uses soil conductivity maps and weather forecasts. Theoretical knowledge that is not tied to real life experience remains only theory.
+	
+	Experiential learning theory can explain this phenomenon.According to \citep{Dewey1938}, experiences by themselves are not always educative; only when a learner fully engages with the environment does a change take place.  
+	
+	Similarly, \citep{Kolb2015} argued that learning is reached by going through cycles of action and reflection. 
+	
+	So, our final thought is that Smart Agriculture education should definitely include well-planned and organized hands-on experiences as a way of linking theoretical aspects with real-world practices.
+	
+	
+	\subsection{Absence of Continuous Feedback}
+	
+	We also identify the absence of continuous formative feedback as a structural weakness in traditional agricultural education systems.
+	
+	Traditionally, evaluations are done once the entire teaching process has been completed, which means that there are barely any chances for making improvements little by little. On the other hand, \citep{BlackWiliam1998} prove that using formative assessments can be a powerful tool for learning as it helps learners to change their ways of learning step by step.
+	
+	In fact, precision agriculture technology itself works via the real-time feedback loops. For instance, soil sensors, yield monitors, and climate prediction models are constantly changing their recommendations according to the latest data intake \citep{Stafford2000}. 
+	
+	But the educational systems frequently miss out on this adaptive logic.
+	
+	Active and digitally supported learning environments can integrate immediate feedback mechanisms. For instance, simulation platforms can display irrigation outcomes instantly, gamified modules can provide performance dashboards, and collaborative tasks can generate peer and instructor feedback in real time \citep{SeabornFels2015}.
+	
+	Such feedback structures mirror the adaptive nature of Smart Agriculture systems and strengthen learners’ decision-making capacity.
+	
+	\section{Active Learning in Agricultural Education}
+	
+	\subsection{Definition and Principles} 
+	
+	Active Learning is defined as a learner-centred pedagogical approach in which knowledge is constructed through active engagement — encompassing interaction, critical reflection, and situated application — rather than through passive reception of information \citep{Kolb2015,Baker2012}. Within this framework, the instructor assumes a facilitative role, while the learner is positioned as an agent of knowledge construction who draws on experience to develop transferable competencies.
+	According to \citep{Kolb2015}, Learning becomes meaningful when people revisit the learning cycle several times by experiencing, reflecting, finding patterns and trying out new ideas.
+	In agricultural education, the principle applies very strongly having in mind that knowing about farming is a skill that a person can directly use and that it also depends on the situation.
+	
+	For example, rather than lecturing students on irrigation efficiency, we could have them work with real-farm soil moisture data and come up with the changes to the irrigation that they would suggest. Abstract knowledge is transformed into decision-making in context.
+	Active learning is guided by several core principles:
+	
+	\begin{itemize}
+		\item Learner engagement through interaction and participation.
+		\item Contextualization of knowledge in real-world situations.
+		\item Reflection as a mechanism for deeper understanding.
+		\item Application and transfer of knowledge to authentic tasks.
+	\end{itemize}
+	
+	These guidelines really match the intellectual and behavioral requirements of Smart Agriculture.
+	\subsection{Typology of Active Learning Approaches}
+	
+	
+	
+	The main active learning approaches that are especially suitable for agricultural education will be described here.
+	
+	One of the typical examples of Cooperative Learning is the Think-Pair-Share method wherein learners first ponder individually a problem (Think), then exchange their thoughts with a partner (Pair), and eventually reveal their conclusions to the bigger group (Share). This technique boosts participation, critical thinking, and collaborative problem-solving, which lie at the core of agricultural education and Smart Agriculture decision-making.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{active_leanig.png}
+		\caption{Think--Pair--Share as a cooperative active learning strategy}
+		\label{fig:think_pair_share}
+	\end{figure}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Typology of Active Learning Approaches}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|p{3cm}|p{4.5cm}|p{4.5cm}|p{4cm}|}
+			\hline
+			\textbf{Type of Active Learning} &
+			\textbf{Pedagogical principle} &
+			\textbf{Activities offered} &
+			\textbf{Objectives} \\
+			\hline
+			
+			\textbf{Cooperative Learning} &
+			Learning based on collaboration between students working in small groups with shared responsibility. &
+			Group work, collective problem-solving, peer discussion, presentation of results. &
+			In-depth understanding, development of social skills and improvement of academic performance. \\
+			\hline
+			
+			\textbf{Situated Learning} &
+			Learning rooted in authentic situations close to the real or professional context. &
+			Real-life case studies, simulations, contextualized projects, role-playing. &
+			Knowledge transfer, meaningful learning and development of applicable skills. \\
+			\hline
+			
+			\textbf{Problem-Based Learning (PBL)} &
+			learning initiated by an open problem requiring research and autonomous acquisition of knowledge.&
+			Analysis of complex problems, information gathering, formulation and justification of solutions. &
+			Critical thinking, autonomy, analytical reasoning and improved assessment results. \\
+			\hline
+			
+			\textbf{Flipped Classroom} &
+			Reversal of teaching phases: knowledge acquisition beforehand and practical activities in class. &
+			Video viewing, preparatory readings, guided exercises, interactive face-to-face exchanges. &
+			Active engagement, better student preparation and optimized class time. \\
+			\hline
+			
+		\end{tabular}
+	\end{table}
+	\subsection{Positioning of Related Approaches}
+	
+	We shall now clarify the positioning of several related pedagogical approaches that intersect with Active Learning.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Positioning of Related Approaches}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|p{4cm}|p{4cm}|p{6.5cm}|}
+			\hline
+			\textbf{Approche} &
+			\textbf{Educational category} &
+			\textbf{Positioning of Related Approaches} \\
+			\hline
+			
+			\textbf{Self-Regulated Learning} &
+			Cognitive and metacognitive processes &
+			A cross-cutting skill used in all forms of Active Learning \\
+			\hline
+			
+			\textbf{Project-Based Learning} &
+			teaching method &
+			A structured framework integrating several Active Learning strategies \\
+			\hline
+			
+			\textbf{Place-Based Learning} &
+			Contextualized learning &
+			A subtype of Situated Learning, rooted in a real local context \\
+			\hline
+			
+		\end{tabular}
+	\end{table}
+	\subsection{Application in Smart Agriculture}
+	
+	Active Learning theory changes the focus of Smart Agriculture education from mere theoretical knowledge to practical, analytical, and technological competencies for the students. 
+	
+	Agricultural systems of today demand farmers and learners to have command over various essential skills, such as:
+	
+	\begin{itemize}
+		\item using sensor and digital platform data to interpret agricultural information,
+		\item adapting their decisions based on environmental conditions that keep changing,
+		\item deploying smart technologies like IoT devices, AI-based tools, and precision farming systems,
+		\item combining insights from agronomy, climatology, economics, and technology.
+	\end{itemize}
+	Such complex competencies can hardly be developed through traditional teaching methods.
+	
+	Conversely, the Active Learning approach provides an active agricultural-learning environment that is related to agricultural scenarios and problem solution practices. 
+	
+	In fact, Active Learning can be considered as a powerful pedagogical ground for Smart Agriculture education. It moves away from the emphasis on merely obtaining knowledge to the development of capabilities, which equips students with the skills to tackle the changing challenges of contemporary agriculture.
+	
+	
+	\section{ Playful Learning and Gamification}
+	
+	\subsection{ Definition of Gamification}
+	
+	Gamification simply refers to the incorporation of game-design elements in non-gaming scenarios to help motivate and enhance engagement levels and interaction among the participants \citep{Koivisto2019,Hamari2019}.
+	In contrast, serious games refer to games developed to facilitate learning while gamification is a learning setting in which only a few game elements are incorporated into the learning process without turning it into a game \citep{Tinç2020,Warsinsky2021}.
+	
+	In agricultural education and extension, gamification does not necessarily require the use of high-tech digital platforms. It can be about organizing certain challenges, using reward systems, holding participatory competitions, or incorporating performance indicators in the training programs \citep{ThamAgyekum2025}. As an illustration, a training module on sustainable irrigation might recognize farmers who can significantly reduce their water consumption or have more efficient water use.
+	
+	According to \citep{Whitton2018}, playful learning environment may lead to the creation of a “magic circle,” which is a figure of speech for a safe learning place where one is free to try out and make mistakes.
+	
+	This thinking matches very well with the Smart Agriculture sector, since deciding in such a way is mostly based on data not only uncertain, but that also has to be constantly updated.
+	
+	\subsubsection{Gamification Mechanisms}
+	
+	The most common gamification mechanisms identified in the literature include:
+	
+	\begin{itemize}
+		\item Point systems and reward structures,
+		\item Badges and progression levels,
+		\item Structured challenges or missions,
+		\item Leaderboards and performance comparison,
+		\item Immediate feedback loops.
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			scale=0.8,
+			transform shape,
+			box/.style={
+				draw,
+				rounded corners,
+				align=center,
+				minimum width=3.5cm,
+				minimum height=0.9cm
+			},
+			arrow/.style={
+				->,
+				thick
+			}
+			]
+			
+			% Center
+			\node[box] (center) {Gamification};
+			
+			% Top
+			\node[box, above=1.5cm of center] (input) {Smart Agriculture};
+			
+			% Bottom
+			\node[box, below=1.5cm of center] (output) {Farmer Engagement};
+			
+			% Left
+			\node[box, left=3cm of center] (left) {Points \& Badges};
+			
+			% Right
+			\node[box, right=3cm of center] (right) {Challenges \& Feedback};
+			
+			% Arrows
+			\draw[arrow] (input) -- (center);
+			\draw[arrow] (left) -- (center);
+			\draw[arrow] (right) -- (center);
+			\draw[arrow] (center) -- (output);
+			
+		\end{tikzpicture}
+		
+		\caption{Simple gamification framework in Smart Agriculture}
+		\label{fig:small_gamification}
+	\end{figure}
+	Such mechanisms mostly affect intrinsic and extrinsic motivation \citep{Sailer2017}. In the case of agriculture, both digital and physical formats can be used to utilize them. For example, extension initiatives might create contests for farmers which revolve around climate-smart farming and thereby encourage peer comparison and joint enhancement of the farmers \citep{TayalRajagopal2024}.
+	
+	Moreover, farm management simulation games that are digital can give a reflection of performance by the help of a dashboard, which may show the efficiency of the usage of inputs, the maximization of production or sustainability indicators \citep{Pavlenko2021}. 
+	
+	These feedback mechanisms are similar to the real-time data loops which are part of IoT-based agricultural systems.
+	
+	Importantly, effectiveness is highly dependent on contextual adaptation. In cases where the resources are limited, low-tech participatory competitions or role-play exercises that are well organized can be more easily accessible and just as effective as digital platforms in a high-tech environment \citep{OfosuAmpong2020}.
+	
+	\subsection{ Application in Agriculture}
+	
+	Gamifying agricultural extension and training system has been shown to produce measurable positive effects. Gamifying agricultural extension and training systems are shown to yield measurable positive effects with a systematic evidence base for increased farmer and agricultural learner motivation, participation, knowledge retention, and behavioural change. 
+	
+	As a case in point, gamified agricultural simulations result in an increased farmer’s intention to adopt precision agriculture technologies\citep{Pavlenko2021}. On the other hand, participatory game-based interventions have helped bring farmers and researchers and helped foster collaborative problem-solving and knowledge co-creation among the participants\citep{Martin2018, Burbach2024}.
+	
+	In Smart Agriculture systems specifically, gamification can support:
+	
+	\begin{itemize}
+		\item Training in interpretation of IoT sensor data,
+		\item Adoption of smart irrigation scheduling,
+		\item Disease monitoring through interactive image-based tools,
+		\item Being aware of and then eventually adopting climate-smart agricultural practices.
+	\end{itemize}
+	
+	In this way, gamification acts as a practical tool to ease the resistance that usually comes with the introduction of technology and, at the same time, it raises the level of interest in the use of data for making farming decisions.
+	
+	\subsection{Impact on Engagement}
+	
+	The empirical literature on gamification in agricultural education consistently reports positive effects on learner engagement, motivation, and knowledge retention 
+	\citep{Sailer2017,Koivisto2019}.Comparative studies suggest that gamified learning interventions tend to produce stronger commitment and higher levels of knowledge transfer than conventional extension approaches, though effect sizes vary depending on contextual factors such as digital literacy, platform accessibility, and the alignment of game mechanics with learning objectives \citep{ThamAgyekum2025}
+	
+	Whitton argues that one of the most powerful dimensions of playful learning is in the positive reframing experience of failure. 
+	Within gamified environments, a mistake is neither a final judgment nor a single-time event. 
+	This dynamism is a fit for Smart Agriculture systems where such experimentation and recalibration needs to happen as part of the continuous monitoring and adaptive management paradigm. 
+	
+	However, the literature also cautions on possible limitations. Reliance too much on digital platforms may increase inequalities around access to technologies.  
+	
+	Conceptually, not being able to differentiate between gamification and serious games could weaken the development of intervention designs\citep{Hamari2019, ThamAgyekum2025}. 
+	
+	Hence, effective gamification within Smart Agriculture needs to be contextually sensitive, socially-inclusive, and directed toward sustainability goals. 
+	
+	Gamification thus constitutes a strategically relevant pedagogical instrument for smart agriculture training systems, capable of sustaining engagement, reinforcing motivation, and promoting adaptive learning behaviour.
+	When integrated with active and experiential learning frameworks, it supports the development of digitally competent agricultural practitioners who are equipped to respond effectively to the dynamic challenges of precision farming environments. 
+	
+	\section{ Place-Based Learning: Theoretical Foundations}
+	
+	\subsection{ Definition and Characteristics}
+	
+	
+	Place-Based Learning is an educational approach that connects learning with the local environment where learners live and interact. It uses local history, culture, and real-life experiences as part of the learning process \citep{Yemini2025}.
+	
+	Unlike abstract teaching models, Place-Based Learning situates knowledge in specific geographical, cultural, and socio-ecological contexts. For this reason, it can be considered a subtype of Situated Learning, as learning takes place in authentic real-world situations \citep{Lave1991}.
+	
+	According to \citep{Yemini2025}, PBL is an “umbrella” concept that includes experiential, community-based, and contextual learning. Learning does not remain limited to the classroom, since the environment itself becomes a pedagogical space.
+	
+	Places include not only physical and environmental factors, but also psychological, socio-cultural, and political dimensions that shape human experience \citep{Ardoin2012}.
+	
+	Thus, Place-Based Learning is characterized by:
+	
+	\begin{itemize}
+		\item Learning strongly connected to local context;
+		\item Understanding cultural and historical dimensions of place;
+		\item Integration of community actors and lived experience;
+		\item Knowledge construction through real-world engagement.
+	\end{itemize}
+	
+	\subsection{ Principles of Place-Based Learning}
+	
+	The literature mentions a few key principles forming the basis of Place-Based Learning.
+	
+	\paragraph{Learning Anchored in Real Local Context} 
+	
+	Place-Based Learning makes education stick to immediate realities of the learners. According to \citep{Smith2002}, learning is best when focused directly on issues that exist in the community of the learner. In agriculture, this may mean analyzing soil conditions of farms in the community instead of hypothetical data. 
+	
+	\paragraph{Mobilization of Local Resources and Practices}
+	
+	PBL Values Local Expertise and Indigenous Knowledge Systems 
+	Community members, farmers, and local institutions are acknowledged as co-educators\citep{Yemini2025}. 
+	Johnson \citep{Johnson2010} emphasizes that local knowledge traditions have embedded ecological and cultural intelligence that formal education ignores. 
+	
+	\paragraph{Connection to Social, Economic, Cultural, and Natural Environments}
+	
+	Place-Based Learning is based on the realization that agricultural practices are part of interconnected systems. Learning outcomes are shaped by the biophysical (factors like soil and climate), socio-cultural (traditional and cultural practices), and political-economic (market infrastructures, and access to land) dimensions of place. \citep{Ardoin2012}. 
+	This broader understanding prevents agriculture from being seen as only a technical activity and reinforces its role as an integrated socio-ecological system.
+	
+	\paragraph{Knowledge Constructed from Authentic Field Situations}
+	
+	Authentic engagement play a center role in PBL. Field observations, participatory research and community collaboration enable experiential knowledge construction. Dewey’s philosophy of education validates this principle by arguing that learning must be a product of lived experience and not the mere transmission of knowledge \citep{Dewey1938}.
+	\subsection{Importance for Agricultural Learning}
+	Place-Based Learning is particularly important in agricultural education given that farming systems are by nature context-dependent. They include climate variability, soil composition, water availability, and cultural practices. The variations above cannot be captured in universal models. 
+	
+	For example, Smart Agriculture tools like IoT-based irrigation systems need to be understood in terms of local climate and water conditions \citep{Ali2023}. If there is no knowledge of the context, technology suggestions may be used incorrectly.
+	
+	Moreover, Yemini et al. \citep{Yemini2025} emphasis that PBL builds community-school links and environmental awareness.
+	
+	In agriculture, this equates to enhanced community-school linkages and environmental awareness leading to better care of land resources and greater promotion of sustainable practices. 
+	
+	Through integrating Smart Agriculture technologies locally, PBL makes sure that innovation is not forced from outside but is really tailored to the location.
+	\subsection{ Engagement of Young Farmers}
+	Many young farmers long for engaging learning experiences that make sense to their lives.
+	Place-based learning is agricultural education that is connected with the surrounding environment and the living problems of the students' community.
+	
+	Instead of learning abstract models of precision farming, young agricultural learners can be asked to analyze variability in yields in their region, irrigation constraints in their region, or pest control efficacy in nearby farms. This way there is a certain link with motivational and identity formation. 
+	
+	Johnson \citep{Johnson2010} states that a place helps to create a sense of belonging and responsibility. If through place, learners see themselves as a part of their landscape, they will become more committed to environmental and civic actions.
+	Therefore, Place-Based Learning is a great way to help students become skilled as well as aware and sensitive to their local environment in the field of agriculture.
+	\subsection{Integration with Active and Playful Learning}
+	
+	Place-Based Learning is naturally integrated with Active and Playful Learning. 
+	Active Learning is provided the experiential structure in the form of problem solving, getting together and reflection.
+	In terms of motivational feedback, gamification is accomplished through a set structural feedback system and challenges. 
+	This is ensured by the authenticity and context in Place-Based Learning. 
+	For example:
+	
+	\begin{itemize}
+		\item Students may collaboratively design a Smart Irrigation Plan for a specific local farm (Active Learning).
+		\item Performance indicators may reward reductions in water use or improvements in crop health (Gamification).
+		\item Field-based data collection anchors learning in real agricultural conditions (Place-Based Learning).
+	\end{itemize}
+	
+	All these methods combined create a complementary teaching system. Active Learning organizes the thought processes, Gamification deepens the interest, and Place-Based Learning makes the content relevant to the learners' personal situations.
+	
+	In closing, it is PBL that equips Smart Agriculture education with both its theoretical and ethical foundations. Through bridging technological progress with actual, local environments, it stands behind sustainable agricultural change, which is also attuned to the local context.
+	\section{Digital Technologies}
+	
+	\subsection{Role of Digital Technologies}
+	Digital technologies are important in modern systems because they enable observation of reality, comprehension of situations, and the ability to make proper decisions. 
+	In industrial cyber-physical systems, this includes using technologies like IoT, AI, and digital interfaces to assist human work, e.g., monitoring, reporting, and decision support\citep{Piardi2024}. 
+	
+	In agriculture, the idea is similar: farming is strongly influenced by changing environmental conditions, and many decisions depend on data (weather, soil, crop status). Digital technologies can therefore ensure both productivity and sustainability, for example, by means of optimizing different resources (water, energy, inputs), or by ensuring reactions based on earlier risks, e.g. drought or extreme weather\citep{Krupa2024}. 
+	In our project, those technologies are used mainly to make learning more practical, because the learner can work on the real field data and the real local conditions.
+	
+	\subsection{Internet of Things (IoT) for Agriculture}
+	
+	Hence, IoT refers to sensors and devices that are linked, able to gather data on site, and supply this data to an application (mobile app, dashboard, or server). In other words, the monitoring of the plot conditions is done automatically and continuously, without only depending on manual occasional measurements. 
+	
+	
+	\paragraph{Real-time data collection (temperature, humidity, light, soil moisture):}
+	These measurements give a simple description but are very valuable the micro-climate at the field. 
+	For example, soil moisture can be used to understand water availability, temperature, and humidity leading to estimation of plant stress and likelihood of disease. 
+	Besides that, the real-time data learning activities are even more realistic since the learner will study the actual condition of the field.  
+	\paragraph{Environmental monitoring:}
+	Continuous monitoring also makes it possible to detect a risk situation earlier (heat wave, frost threat, very dry soil). Besides, it can be used to better plan so that no action will be taken when conditions are unsuitable (working, spraying at strong wind).  
+	\paragraph{Integration with learning systems:}
+	IoT data can be directly used to trigger short explanations, getting reminders, exercises, or simple recommendations based on the current conditions. This makes learning more contextual and close to agricultural decisions. 
+	
+	\subsection{Generative AI and Retrieval-Augmented Generation}
+	
+	With the help of Generative AI, users can get to the bottom of why a decision/ conclusion is a logical one by explaining it to them and answering their questions. 
+	However, a well acknowledged limitation is that generative models sometimes make up information, more so when the question is more specific or technical\citep{Piardi2024}.
+	\paragraph{Generation of adapted learning content:}
+	The system can generate the learning content based on the user context (which crop is being grown, which season it is, and the current weather and soil conditions). This is useful for short lessons, step-wise guidance, and a simple quiz for the coming situation in the field.
+	
+	\paragraph{Reduction of hallucination risks:}
+	Pre-trained Tutor Agent  provides reliability by requiring that the assistant first generate the answer based on multiple
+	trusted documents (for instance:  extension guides, manuals, or official recommendations). Then, the assistant writes the text based on it, avoiding any false statements. 
+	\paragraph{Expert module for intelligent tutoring:}
+	The AI assistant, as an expert tutor, explains the whole situation, offers some options, and helps to justify them. 
+	The goal is not to replace the farmer or the learner but to enhance learning and decision reasoning. 
+	
+	\subsection{Atmospheric Adaptation}
+	
+	The atmospheric parameters are the critical factor in agriculture because the parameters are the direct agents that influence growth and development of crops and their stress and diseases along with the feasibility of field operations. 
+	
+	For that reason, the learning system should be manipulated to local weather conditions and not remain generic. 
+	
+	\paragraph{Learning activities adapted to hyperlocal weather conditions:}
+	It is meaningful to learn when the learning activities match the current conditions in that particular location. 
+	For instance, in the course of a hot and arid day, the systems can emphasize strategies for irrigation and water conservation. 
+	\paragraph{Connection between atmospheric conditions and agricultural decisions:}
+	A major goal is to help the student see the effect of weather on choices, such as irrigation timing, work hours, disease control, and identifying safe spraying windows.
+	\paragraph{Real-time adaptation:}
+	When the weather changes (temperature drop, wind increase, rain arrival), it is possible to update the learning content and warnings in real-time. Therefore, as in actual farming, a learner must respond in accordance with the changed circumstances. 
+	
+	\subsection{Challenges}
+	Though these technologies show promise, the system-making experience might be quite different from the conditions of the real world. Research work has identified major points of concern \citep{Piardi2024, Krupa2024}:
+	
+	\begin{itemize}
+		\item \textbf{Digital skills and usability:} Since users will have varying comfort levels with sensors, apps and AI tools, keeping the interface simple and clear at every point is very important.
+		\item \textbf{Data quality:} To begin with, even sensors themselves can be faulty or yield wrong readings (for example: calibration, battery, placement...), and wrong data may lead to wrong conclusions.
+		\item \textbf{Connectivity constraints:} Sometimes there is no stable internet even in the rural areas. Therefore, the system must be able to cope with missing data or work offline as much as possible. 
+		\item \textbf{Trust and safety:} The results must not be doubted for the users. Recommendations should always be explainable to the user and free from any risk or harm, especially when providing suggestions involving tasks or issues that are sensitive. 
+		
+		\item \textbf{Privacy and sustainability:} Data governance (determining the ownership of data and who is allowed to use it) needs to be explicit, and the solution should constantly align with the sustainability objectives \citep{Krupa2024}.
+	\end{itemize}
+	
+	\section{Toward an Integrated Learning Approach}
+	\subsection{Synthesis of Learning Approaches}
+	In our context, helping young farmers embrace smart agriculture cannot depend on one learning methodology. Each of them addresses a particular need. If we use them separately, students will receive concepts, but not know how to apply them in practice, will be motivated, but without a roadmap, or will receive data, but will not know what to do with it. 
+	
+	This problem of fragmentation is well-known lifelong learning research. 
+	According to \citep{vanMerrienboer2009}, lifelong learning often fails to realize its full potential due to fragmented approaches and the copying of solutions from formal education, which are not tailored to the real context. 
+	The authors argue for integrated solutions that are \textbf{responsive} to societal and technological changes,   \textbf{flexible} for heterogeneous learners, and  \textbf{sustainable} across time. 
+	
+	The same text is seen in the work of integration in the educational sphere: \citep{Ennis2015} argues that when some key components are conducted separately – in his case, language and culture – the educational process is weakened. The main point here is that components of a learning-process are better learned when connected within the same activities, rather than in isolated blocks. 
+	\subsection{Proposed Integrated Model .}
+	
+	Our integrated model is thus designed as a layered model in which pedagogy comes first and technology follows. It is supposed to be responsive, flexible and sustainable relying on the recommendations on integrated lifelong learning approaches\citep{vanMerrienboer2009}. The model also does not treat the components individually, effectively integrated into the same learning activities\citep{Ennis2015}.
+	
+	
+	
+	\begin{itemize}[label=$\bullet$]
+		\item \textbf{Place-Based Learning: Core pedagogical foundation}\\
+		Place-Based Learning is the foundation of the model. Learning starts from the learner’s real environment (local weather, local crops, local constraints, and community knowledge). This increases learning relevance and ownership. 
+		
+		\item \textbf{Active Learning: Methodological approach}\\
+		The learning process is also task-oriented, whereby the learner may interact with the case, answer questions, test ideas, and reflect on the results. That transfer of knowledge then results in competence. 
+		
+		\item \textbf{Gamification: Engagement layer}\\
+		Gamification is used to maintain the motivation (progress levels, badges, missions, feedback). The intended outcome is not amusement but consistency in the process of learning and sustained long-term engagement. 
+		\item \textbf{IoT + Generative AI: Technological enablers}\\
+		(locally) using data from IoT sensors (weather and soil conditions). Generative AI (preferably supported by trusted resources) helps to explain results, propose learning activities and reason decisions in a simplified manner. 
+		
+		\item \textbf{Mobile platform: Delivery mechanism}\\
+		The mobile platform is the practical channel for learning in the field. It provides short content, localized alerts, interactive activities, and peer exchange in an accessible format.
+	\end{itemize}
+	\subsubsection*{Integrated logic (simple view)}
+	The model follows a continuous loop:
+	\begin{quote}
+		\textit{Local situation (place + data) $\rightarrow$ learning activity (active + gamified) $\rightarrow$ guidance (AI) $\rightarrow$ action/reflection $\rightarrow$ progress tracking and improvement.}
+	\end{quote}
+	
+	\subsubsection*{Visual overview of the integrated model}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1cm,
+			box/.style={draw, rounded corners, align=center, minimum width=4.2cm, minimum height=1cm},
+			arrow/.style={->, thick}
+			]
+			\node[box] (core) {Place-Based Learning\\\small Core foundation};
+			\node[box, above=0.9cm of core] (active) {Active Learning\\\small Tasks, problem-solving, reflection};
+			\node[box, right=1.2cm of active] (game) {Gamification\\\small Engagement layer};
+			\node[box, left=1.2cm of active] (tech) {IoT + Generative AI\\\small Data + tutoring support};
+			\node[box, below=0.9cm of core] (mobile) {Mobile platform\\\small Delivery mechanism};
+			
+			\draw[arrow] (core) -- (active);
+			\draw[arrow] (active) -- (game);
+			\draw[arrow] (active) -- (tech);
+			\draw[arrow] (core) -- (mobile);
+			\draw[arrow] (tech) -- (mobile);
+			\draw[arrow] (game) -- (mobile);
+		\end{tikzpicture}
+		\caption{Proposed integrated learning model for engaging young farmers in smart agriculture.}
+		\label{fig:integrated_model}
+	\end{figure}
+	
+	
+	\section{Conclusion}
+	This chapter highlighted the gap between what is usually taught in agriculture and what is required in smart farming environments. Because decisions are contingent on the constantly changing weather and conditions of the fields, there is a need for an approach that enables learners to acquire actual competencies rather than just theoretical knowledge. 
+	
+	To answer this need, we brought together three complementary learning perspectives: Place-Based Learning to keep training grounded in local realities, Active Learning to learn through practice and problem solving, and Gamification to keep engagement high and provide ongoing feedback. 
+	
+	We also showed that IoT and Generative AI can exacerbate on top of the learning process by providing real-time data and lucid explanations through a mobile platform.  Overall, the proposed integrated model provides a structured way to connect learning, action, and adaptation in a form that fits the everyday context of young farmers.
+	```
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\chapter{Design of Agricultural Training Services Based on Place-Based Learning}
+	
+	\section{Introduction}
+	This chapter describes how we design agricultural training services to support the transition toward Smart Agriculture. 
+	
+	Digital technologies like IoT, AI, and data analytics are transforming the way farms are inspected and managed. They can enhance decision making in agriculture\citep{Wolfert2017}. 
+	
+	However, the technological component itself by no means guarantees success \citep{SoumAyache2025}. 
+	
+	For this reason, our design does not start from tools but from learning needs.
+	We adopt an experiential and active learning perspective, inspired by the principles of experiential learning
+	\citep{Kolb2015} and the specific relevance of experiential learning for agricultural education \citep{Roberts2006}.
+	The objective is to offer training services that are practical, contextual, and easy to apply in the field.
+	In the following section, we present the pedagogical foundations used to guide the design.
+	
+	
+	\section{Pedagogical Foundations}
+	\label{sec:pedagogical-foundations}
+	Our approach to training has at its core the conviction that education in the field of agriculture should be almost inseparable from the actual farming activity.
+	Indeed, the most effective way for a farmer to learn is through a training program that reflects the phone their environment, respects their limitations and most; solves their problems.
+	In fact, this reasoning is in line with Place-Based Learning, whereby the local setting serves as the basis for learning.
+	
+	We make use of two mutually supportive bases to implement Place-Based Learning through a digital platform:
+	\begin{itemize}[label=$\bullet$]
+		\item \textbf{Active learning},Active learning involves students in learning through real life involvement, problem solving and reflection. \citep{Kolb2015, Roberts2006}.
+		\item \textbf{Gamification}, Gamification helps to increase motivation and constantly hook the learner on the pedagogic materials.  \citep{Deterding2011}.
+	\end{itemize}
+	
+	We don't consider these main features as separate units in our system. They are built right into the same educational activities
+	that is why the learner goes smoothly from a real-world context to an action, and then to getting feedback and improving.
+	\subsection{Active Learning in Agriculture}
+	\label{subsec:active_learning}
+	
+	Active Learning serves as the methodological backbone of our system's design.
+	As established in Chapter~3, this approach repositions the learner as an agent
+	of knowledge construction rather than a passive receiver of information
+	\citep{Kolb2015, Baker2012}. In the context of smart agriculture, farmers do
+	not read about irrigation management --- they analyze real sensor data and
+	propose adjustments. They do not study pest identification theory --- they
+	report observed symptoms and receive guided diagnostic feedback.
+	
+	We operationalize Active Learning through four strategies, each serving a
+	distinct cognitive and social learning function. Table~\ref{tab:active-learning}
+	presents each strategy with its purpose, function, and usage scenario.
+	% ---- Color definitions ----
+	\definecolor{leftcol}{RGB}{84, 74, 183}
+	\definecolor{subtitlecol}{RGB}{110, 110, 110}
+	
+	% Total usable width on A4 with standard margins ~ 14.5cm
+	% Col1 = 3cm | Col2 = 6cm | Col3 = 5cm = 14cm OK
+	
+	\begin{table}[H]
+		\centering
+		\caption{Active Learning Strategies --- Application in Smart Agriculture}
+		\label{tab:active-learning}
+		\renewcommand{\arraystretch}{1.8}
+		\setlength{\tabcolsep}{6pt}
+		\small
+		
+		\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}
+				|>{\raggedright\arraybackslash}p{5.8cm}
+				|>{\raggedright\arraybackslash}p{4.5cm}|}
+			\hline
+			
+			
+			
+			\cellcolor{leftcol}\textcolor{white}{\textbf{ Strategies }}
+			& \textbf{Purpose \& Function }
+			& Usage\\
+			\hline
+			% ---- Row 1 ----
+			\cellcolor{leftcol}\textcolor{white}{\textbf{Cooperative Learning}}
+			& \textbf{Foster peer knowledge exchange}\newline
+			{\color{subtitlecol}\small Share practices and validate traditional knowledge}
+			& Peer comparison activities and knowledge contribution tasks\\
+			\hline
+			
+			% ---- Row 2 ----
+			\cellcolor{leftcol}\textcolor{white}{\textbf{Situated Learning}}
+			& \textbf{Ground activities in authentic field situations}\newline
+			{\color{subtitlecol}\small Transform real conditions into learning triggers}
+			& IoT sensor alerts, reported problems, seasonal scenarios\\
+			\hline
+			
+			% ---- Row 3 ----
+			\cellcolor{leftcol}\textcolor{white}{\textbf{Problem-Based Learning}}
+			& \textbf{Develop diagnostic and analytical reasoning}\newline
+			{\color{subtitlecol}\small From problem identification to justified decision}
+			& Personal challenges: disease, water stress, yield drop\\
+			\hline
+			
+			% ---- Row 4 ----
+			\cellcolor{leftcol}\textcolor{white}{\textbf{Flipped Classroom}}
+			& \textbf{Prepare farmers before a seasonal challenge}\newline
+			{\color{subtitlecol}\small Deliver anticipatory content ahead of critical phases}
+			& Seasonal scenarios sent before sowing, harvest, or drought\\
+			\hline
+			
+		\end{tabular}
+	\end{table}
+	We note that these four strategies are not applied in isolation. In a typical
+	learning session, a farmer may receive a trigger from an IoT sensor alert
+	(Situated Learning), engage with a diagnostic challenge requiring analytical
+	reasoning (Problem-Based Learning), and then compare their response with
+	regional peers (Cooperative Learning). This combination ensures that each
+	interaction develops multiple competencies simultaneously.
+	
+	
+	
+	\subsection{Gamification for Engagement}
+	\label{subsec:gamification-design}
+	
+	We integrate gamification as the engagement layer of our platform. As defined
+	in Chapter~3, gamification consists of applying game-design elements in a
+	non-gaming context to motivate and sustain participation \citep{Koivisto2019}.
+	In our system, every learning interaction produces a visible outcome for the
+	farmer --- points, badges, level advancement, or community recognition --- making
+	effort tangible and competence growth visible over time \citep{Sailer2017}.
+	
+	We organize the gamification layer into four interconnected domains, illustrated
+	in Figure~\ref{fig:gamification-wheel}: \textbf{Engagement \& Reward} builds
+	daily learning habits through points and streaks; the \textbf{Challenge System}
+	delivers IoT-triggered daily challenges, weekly community missions, and
+	exploratory scenarios; the \textbf{Alert \& Risk System} connects the platform
+	to real field conditions through a three-level notification system (green,
+	orange, red); and \textbf{Social \& Progression} makes competence socially
+	visible through badges, progression levels, and a regional leaderboard. The
+	detailed design of each element is presented in Section~\ref{sec:gamified-design}.
+	
+	% ---- Exact colors from the SVG widget ----
+	\definecolor{svgpurple}{RGB}{83, 74, 183}      
+	\definecolor{svgpurpleL}{RGB}{200, 197, 245}   
+	\definecolor{svgteal}{RGB}{15, 110, 86}        
+	\definecolor{svgtealL}{RGB}{161, 225, 204}     
+	\definecolor{svgamber}{RGB}{133, 79, 11}       
+	\definecolor{svgamberL}{RGB}{250, 199, 117}    
+	\definecolor{svgcoral}{RGB}{153, 60, 29}       
+	\definecolor{svgcoralL}{RGB}{240, 156, 113}    
+	\definecolor{svggreen}{RGB}{59, 109, 17}
+	\definecolor{svgorange}{RGB}{186, 117, 23}
+	\definecolor{svgred}{RGB}{163, 45, 45}
+	\definecolor{itemfill}{RGB}{255,255,255}
+	
+	\begin{figure}[H]
+		\centering
+		\caption{Gamification for Engagement --- Four Interconnected Domains}
+		\label{fig:gamification-wheel}
+		
+		\resizebox{0.88\textwidth}{!}{%
+			\begin{tikzpicture}[
+				font=\small,
+				every node/.style={align=center},
+				spoke/.style={dashed, gray!40, line width=0.8pt}
+				]
+				
+				% ============================================================
+				% CENTER CIRCLE
+				% ============================================================
+				\node[
+				circle, fill=svgpurple, text=white,
+				minimum size=3.2cm,
+				font=\small\bfseries
+				] (C) at (0,0) {
+					Farmer\\Engagement\\[3pt]
+					{\scriptsize\color{svgpurpleL}gamification}
+				};
+				
+				% ============================================================
+				% DOMAIN 1 — TOP : Engagement & Reward (purple)
+				% ============================================================
+				\node[
+				rectangle, rounded corners=10pt,
+				fill=svgpurple, text=white,
+				minimum width=5.0cm, minimum height=3.4cm,
+				text width=4.6cm, inner sep=8pt
+				] (D1) at (0, 5.6) {};
+				
+				% title
+				\node[font=\small\bfseries, text=white]
+				at (0, 6.6) {Engagement \& Reward};
+				
+				% item pills
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=1.8cm, minimum height=0.52cm, font=\scriptsize]
+				at (-1.0, 5.9) {Points};
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=1.8cm, minimum height=0.52cm, font=\scriptsize]
+				at (1.0, 5.9) {Streaks};
+				
+				% subtexts
+				\node[font=\scriptsize, text=svgpurpleL] at (0, 5.2)
+				{Daily habit · Effort reward};
+				\node[font=\scriptsize, text=svgpurpleL] at (0, 4.75)
+				{All farmer profiles};
+				
+				% spoke
+				\draw[spoke] (C.north) -- (D1.south);
+				
+				% ============================================================
+				% DOMAIN 2 — RIGHT : Challenge System (teal)
+				% ============================================================
+				\node[
+				rectangle, rounded corners=10pt,
+				fill=svgteal, text=white,
+				minimum width=4.4cm, minimum height=5.4cm,
+				text width=4.0cm, inner sep=8pt
+				] (D2) at (6.2, 0) {};
+				
+				\node[font=\small\bfseries, text=white]
+				at (6.2, 1.8) {Challenge\\System};
+				
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (6.2, 0.8) {Daily challenges};
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (6.2, 0.1) {Weekly missions};
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (6.2,-0.6) {Exploratory scenarios};
+				
+				\node[font=\scriptsize, text=svgtealL] at (6.2,-1.5)
+				{IoT-triggered · Seasonal};
+				
+				% spoke
+				\draw[spoke] (C.east) -- (D2.west);
+				
+				% ============================================================
+				% DOMAIN 3 — BOTTOM : Alert & Risk System (amber)
+				% ============================================================
+				\node[
+				rectangle, rounded corners=10pt,
+				fill=svgamber, text=white,
+				minimum width=5.0cm, minimum height=4.4cm,
+				text width=4.6cm, inner sep=8pt
+				] (D3) at (0,-5.8) {};
+				
+				\node[font=\small\bfseries, text=white]
+				at (0,-4.6) {Alert \& Risk System};
+				
+				% risk rows with colored circles
+				\node[font=\scriptsize, text=white] at (0.2,-5.3) {%
+					\tikz[baseline=-0.6ex]\fill[svggreen] (0,0) circle (0.12cm);%
+					~Low --- advisory tip};
+				\node[font=\scriptsize, text=white] at (0.4,-5.9) {%
+					\tikz[baseline=-0.6ex]\fill[svgorange] (0,0) circle (0.12cm);%
+					~Medium --- crisis scenario};
+				\node[font=\scriptsize, text=white] at (0.25,-6.5) {%
+					\tikz[baseline=-0.6ex]\fill[svgred] (0,0) circle (0.12cm);%
+					~High --- push alert };
+				
+				\node[font=\scriptsize, text=svgamberL] at (0,-7.1)
+				{Real-time IoT sensor data};
+				
+				% spoke
+				\draw[spoke] (C.south) -- (D3.north);
+				
+				% ============================================================
+				% DOMAIN 4 — LEFT : Social & Progression (coral)
+				% ============================================================
+				\node[
+				rectangle, rounded corners=10pt,
+				fill=svgcoral, text=white,
+				minimum width=4.4cm, minimum height=5.4cm,
+				text width=4.0cm, inner sep=8pt
+				] (D4) at (-6.2, 0) {};
+				
+				\node[font=\small\bfseries, text=white]
+				at (-6.2, 1.8) {Social \\Ousness};
+				
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (-6.2, 0.8) {Badges};
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (-6.2, 0.1) {Progression levels};
+				\node[rectangle, rounded corners=4pt,
+				fill=itemfill, fill opacity=0.45, text=white,
+				minimum width=3.4cm, minimum height=0.52cm, font=\scriptsize]
+				at (-6.2,-0.6) {Regional leaderboard};
+				
+				\node[font=\scriptsize, text=svgcoralL] at (-6.2,-1.5)
+				{Community recognition};
+				
+				% spoke
+				\draw[spoke] (C.west) -- (D4.east);
+				
+				% ============================================================
+				% MOTIVATION LABELS
+				% ============================================================
+				\node[font=\scriptsize, text=black!70] at (0, 8.6)
+				{Extrinsic motivation};
+				\draw[gray!30, dashed, line width=0.4pt] (0,8.3) -- (0,8.0);
+				
+			\end{tikzpicture}
+		}
+		
+	\end{figure}
+	
+	
+	
+	
+	\subsection{Place-Based Learning Design Principles}
+	\label{subsec:pbl-design-principles}
+	
+	Building on the theoretical foundations of place-based learning established in chapter~3, this section translates these principles into concrete design decisions
+	for our system. Rather than applying a generic pedagogical framework, we root every learning interaction in the specific agricultural and territorial reality of
+	the Algerian context. 
+	
+	Our platform follows five interconnected design principles which collectively act as a guide for carrying out Place-Based Learning.
+	
+	
+	
+	\definecolor{pblpurple}{RGB}{83, 74, 183}
+	\definecolor{pblgray}{RGB}{245, 245, 245}
+	\definecolor{pbltextgray}{RGB}{120, 120, 120}
+	
+	\begin{figure}[H]
+		\centering
+		\caption{Place-Based Learning --- Five Design Principles}
+		\label{fig:pbl-principles}
+		
+		\resizebox{\textwidth}{!}{%
+			\begin{tikzpicture}[font=\small]
+				
+				% ============================================================
+				% DIMENSIONS & POSITIONS
+				% ============================================================
+				\def\W{3.0}    % column width
+				\def\GAP{0.3}  % gap between columns
+				\def\STEP{3.3} % W + GAP
+				
+				% Column x centers
+				\def\xA{1.5}
+				\def\xB{4.8}
+				\def\xC{8.1}
+				\def\xD{11.4}
+				\def\xE{14.7}
+				
+				% ============================================================
+				% ROW 1: HORIZONTAL LINE (baseline)
+				% ============================================================
+				\draw[pblpurple, line width=2pt]
+				(0, 0) -- (16.2, 0);
+				
+				% ============================================================
+				% ROW 2: PRINCIPLE TITLE BOXES (on the line)
+				% ============================================================
+				\node[
+				rectangle, fill=pblpurple, text=white,
+				rounded corners=4pt,
+				minimum width=\W cm, minimum height=1.2cm,
+				text width=2.8cm, align=center,
+				font=\small\bfseries,
+				anchor=center
+				] at (\xA, 0) {Territorial\\Registration};
+				
+				\node[
+				rectangle, fill=pblpurple, text=white,
+				rounded corners=4pt,
+				minimum width=\W cm, minimum height=1.2cm,
+				text width=2.8cm, align=center,
+				font=\small\bfseries,
+				anchor=center
+				] at (\xB, 0) {Contextualized\\Content};
+				
+				\node[
+				rectangle, fill=pblpurple, text=white,
+				rounded corners=4pt,
+				minimum width=\W cm, minimum height=1.2cm,
+				text width=2.8cm, align=center,
+				font=\small\bfseries,
+				anchor=center
+				] at (\xC, 0) {Real Field\\Situations};
+				
+				\node[
+				rectangle, fill=pblpurple, text=white,
+				rounded corners=4pt,
+				minimum width=\W cm, minimum height=1.2cm,
+				text width=2.8cm, align=center,
+				font=\small\bfseries,
+				anchor=center
+				] at (\xD, 0) {Local\\Knowledge};
+				
+				\node[
+				rectangle, fill=pblpurple, text=white,
+				rounded corners=4pt,
+				minimum width=\W cm, minimum height=1.2cm,
+				text width=2.8cm, align=center,
+				font=\small\bfseries,
+				anchor=center
+				] at (\xE, 0) {Local\\Languages};
+				
+				% ============================================================
+				% ROW 3: CIRCLE NUMBERS (below titles)
+				% ============================================================
+				\node[
+				circle, fill=pblpurple, text=white,
+				minimum size=0.75cm,
+				font=\bfseries\small,
+				inner sep=0pt
+				] (c1) at (\xA, -1.2) {1};
+				
+				\node[
+				circle, fill=pblpurple, text=white,
+				minimum size=0.75cm,
+				font=\bfseries\small,
+				inner sep=0pt
+				] (c2) at (\xB, -1.2) {2};
+				
+				\node[
+				circle, fill=pblpurple, text=white,
+				minimum size=0.75cm,
+				font=\bfseries\small,
+				inner sep=0pt
+				] (c3) at (\xC, -1.2) {3};
+				
+				\node[
+				circle, fill=pblpurple, text=white,
+				minimum size=0.75cm,
+				font=\bfseries\small,
+				inner sep=0pt
+				] (c4) at (\xD, -1.2) {4};
+				
+				\node[
+				circle, fill=pblpurple, text=white,
+				minimum size=0.75cm,
+				font=\bfseries\small,
+				inner sep=0pt
+				] (c5) at (\xE, -1.2) {5};
+				
+				% Dashed connections: title → circle
+				\foreach \cx in {\xA, \xB, \xC, \xD, \xE}{
+					\draw[pblpurple!40, dashed, line width=0.6pt]
+					(\cx, -0.6) -- (\cx, -0.82);
+				}
+				
+				% ============================================================
+				% ROW 4: DETAIL BOXES (below circles)
+				% ============================================================
+				
+				% Box 1
+				\node[
+				rectangle, fill=pblgray,
+				rounded corners=4pt,
+				minimum width=\W cm,
+				minimum height=4.2cm,
+				text width=2.7cm,
+				align=center,
+				inner sep=6pt,
+				font=\scriptsize
+				] (d1) at (\xA, -3.8) {
+					\textbf{Wilaya \& Daïra}\\[3pt]
+					Crop type\\
+					Farming mode\\
+					Farm size\\[6pt]
+					\textcolor{pbltextgray}{\textit{Situates learner}}\\
+					\textcolor{pbltextgray}{\textit{in real context}}
+				};
+				
+				% Box 2
+				\node[
+				rectangle, fill=pblgray,
+				rounded corners=4pt,
+				minimum width=\W cm,
+				minimum height=4.2cm,
+				text width=2.7cm,
+				align=center,
+				inner sep=6pt,
+				font=\scriptsize
+				] (d2) at (\xB, -3.8) {
+					\textbf{Climate zones:}\\
+					\textbf{Arid / Semi-arid / Humid}\\[3pt]
+					Local practices\\
+					Seasonal calendar\\
+					Farm examples\\[6pt]
+					\textcolor{pbltextgray}{\textit{Adapted to regional}}\\
+					\textcolor{pbltextgray}{\textit{conditions}}
+				};
+				
+				% Box 3
+				\node[
+				rectangle, fill=pblgray,
+				rounded corners=4pt,
+				minimum width=\W cm,
+				minimum height=4.2cm,
+				text width=2.7cm,
+				align=center,
+				inner sep=6pt,
+				font=\scriptsize
+				] (d3) at (\xC, -3.8) {
+					\textbf{Problem reporting}\\[3pt]
+					Photo upload\\
+					Field description\\
+				Ai solutions\\[6pt]
+					\textcolor{pbltextgray}{\textit{Learning from}}\\
+					\textcolor{pbltextgray}{\textit{lived experience}}
+				};
+				
+				% Box 4
+				\node[
+				rectangle, fill=pblgray,
+				rounded corners=4pt,
+				minimum width=\W cm,
+				minimum height=4.2cm,
+				text width=2.7cm,
+				align=center,
+				inner sep=6pt,
+				font=\scriptsize
+				] (d4) at (\xD, -3.8) {
+					\textbf{Experienced farmers}\\
+					\textbf{as educators}\\[3pt]
+					Photos \& videos\\
+					Peer validation\\
+					Knowledge base\\[6pt]
+					\textcolor{pbltextgray}{\textit{Community}}\\
+					\textcolor{pbltextgray}{\textit{co-construction}}
+				};
+				
+				% Box 5
+				\node[
+				rectangle, fill=pblgray,
+				rounded corners=4pt,
+				minimum width=\W cm,
+				minimum height=4.2cm,
+				text width=2.7cm,
+				align=center,
+				inner sep=6pt,
+				font=\scriptsize
+				] (d5) at (\xE, -3.8) {
+					\textbf{Multilingual:}\\
+					\textbf{Arabic · French · English}\\[3pt]
+					Local terms\\
+					Familiar examples\\[6pt]
+					\textcolor{pbltextgray}{\textit{Language as}}\\
+					\textcolor{pbltextgray}{\textit{territorial anchor}}
+				};
+				
+				% Dashed connections: circle → detail box
+				\foreach \cx in {\xA, \xB, \xC, \xD, \xE}{
+					\draw[pblpurple!40, dashed, line width=0.6pt]
+					(\cx, -1.58) -- (\cx, -1.98);
+				}
+				
+				
+				
+				% Dashed connections: detail boxes → baseline
+				\foreach \cx in {\xA, \xB, \xC, \xD, \xE}{
+					\draw[pbltextgray!50, dashed, line width=0.5pt]
+					(\cx, -5.9) -- (\cx, -5.85);
+				}
+				
+			\end{tikzpicture}
+		}% end resizebox
+		
+	\end{figure}
+	
+	
+	
+	
+	\paragraph{User Territorial Registration:}\
+	
+	The first design principle concerns how learners are situated within the system.
+	
+	Upon registration, each user provides a set of territorial and agronomic information that will govern their learning experience throughout the platform.
+	More precisely, the registration collection process gathers the following pieces of information:
+	\begin{itemize}
+		
+		\item \textbf{Administrative location:}
+		wilaya and da\"{i}ra, which are
+		used to locate geographically the learner within Algeria.
+		\item \textbf{Crop type:}
+		the main agricultural production of the farm
+		(e.g., cereals, vegetables, dates, livestock).
+		\item \textbf{Farming mode:}
+		whether the exploitation is rainfed or
+		irrigated, a distinction that significantly determines water management practices and technology requirements.
+		
+		\item \textbf{Farm size:} the surface area of the exploitation, which influences the relevance of proposed technologies and learning scenarios.
+	\end{itemize}
+	
+	This territorial profiling situates the learner in a real local context from the
+	very first interaction. As argued by \citet{Smith2002}, learning is most meaningful
+	when it is directly connected to the issues and conditions present in the learner's
+	own community. In our system, geographic registration is not merely an administrative
+	step: it becomes the primary pedagogical filter that ensures content, challenges,
+	and recommendations remain anchored in the farmer's actual environment.
+	
+	\paragraph{Contextualized Content:}\
+	
+	The second design principle ensures that learning content is systematically
+	adapted to the agroclimatic and socio-agricultural characteristics of the learner's
+	region. Generic, one-size-fits-all training materials have been identified as a major
+	limitation of existing agricultural education systems in Algeria \citep{LaoubiYamao2012a,Selt2025}.
+	Our platform addresses this gap through four contextualization mechanisms:
+	
+	\begin{itemize}
+		\item \textbf{Climate-adapted advice:} recommendations and learning activities
+		are tailored to the local climate zone of the learner, whether arid (Saharan south),
+		semi-arid (High Plateaus), or subhumid (northern coastal regions).
+		\item \textbf{Locally aligned agricultural practices:} the techniques and methods
+		presented reflect dominant practices in the learner's region, rather than idealized models.
+		\item \textbf{Regional agricultural calendars:} learning activities and seasonal
+		challenges are synchronized with the agricultural calendar of the learner's area.
+		\item \textbf{Examples from local farms:} whenever possible, examples and case studies
+		are drawn from farms operating under similar constraints, making concepts easier to apply.
+	\end{itemize}
+	
+	\paragraph{Learning from Real Field Situations:}\
+	
+	The third design principle positions real agricultural problems as the primary
+	triggers for learning. Instead of following a fixed sequence of theoretical content,
+	learners engage with the platform in response to challenges encountered on their own farms.
+	This is aligned with \citet{Dewey1938}, who argues that meaningful learning emerges from lived
+	experience rather than from the passive reception of information.
+	
+	The platform supports four types of real-field engagement:
+	
+	\begin{itemize}
+		\item \textbf{Problem reporting:} farmers can report difficulties observed on their
+		exploitation (crop diseases, water stress symptoms, unexplained yield drops) through the app.
+		\item \textbf{Photo documentation:} farmers can attach photos of affected crops, soil,
+		or infrastructure. These visuals support the diagnosis stage and make learning more concrete.
+		\item \textbf{Local conditions description:} alongside visual evidence, farmers describe
+		local context (soil moisture, recent weather events, irrigation schedule) to enable contextual responses.
+		
+		\item \textbf{Contextual Solutions Based on Similar Regional Experiences:} They can certainly find solutions in our app through the smart assistant or the community.
+	\end{itemize}
+	
+	\paragraph{Valorization of Local Agricultural Knowledge:}\
+	
+	The fourth design principle recognizes that valuable knowledge already exists within farming
+	Local practices and wisdom are part of the lifeblood of indigenous communities and must be preserved, shared, and legitimized rather than getting replaced by foreign content. In \citet{Johnson2010} words the local knowledge systems express deep ecological and cultural understanding.
+	that formal education often overlooks. Our platform operationalizes this principle through a structured
+	knowledge-sharing ecosystem:
+	
+	\begin{itemize}
+		\item \textbf{Experienced farmers as co-educators:} experienced farmers share traditional practices
+		that have proven effective in their region, becoming active contributors to the learning community.
+		\item \textbf{Documentation with photos and videos:} practices are captured using illustrated notes
+		and short videos, making tacit knowledge easier to transmit to younger generations.
+		\item \textbf{Region-specific knowledge validation:} contributed knowledge is validated by peers
+		in the same region to ensure quality and contextual relevance.
+		\item \textbf{Collective territorial memory:} validated contributions progressively form a living
+		repository of locally grounded agricultural intelligence, supporting long-term knowledge transfer.
+	\end{itemize}
+	
+	\paragraph{Local Language Integration:}\
+	
+	The fifth design principle addresses the sociolinguistic reality of rural Algeria.
+	Effective Place-Based Learning requires not only contextual relevance but also linguistic accessibility
+	\citep{HadiSari2025}. Language is a vector of territorial anchoring: communicating in the learner's usual
+	language reduces barriers and increases trust. Our platform integrates this principle through three decisions:
+	
+	\begin{itemize}
+		\item \textbf{Multilingual interface:} content, challenges, and notifications are available in
+		Arabic (\textit{fusha}), French, and English.
+		\item \textbf{Locally grounded technical vocabulary:} technical terms are explained through familiar
+		local examples to reduce the distance created by purely scientific language.
+		\item \textbf{Language as territorial anchoring:} language choice is treated as a pedagogical act.
+		Using arabic signals that local identity and knowledge are recognized and valued.
+	\end{itemize}
+	
+	english
+	
+	\medskip
+	Taken together, these five principles define the identity of our solution and differentiate it from existing
+	digital agricultural tools, whose limitations were detailed in Section~\ref{subsec:Limitations of Existing Solutions}.
+	While those tools often propose a standardized experience for a generic user, our system makes local context
+	the engine of the learning process.
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Design of Agricultural Training Services}
+	\label{sec:training-services-design}
+	
+	In this section, we present how we design the training services of our
+	platform. We base this design on the agricultural context analyzed in
+	Chapter~2 and on the pedagogical principles described in
+	Section~\ref{sec:pedagogical-foundations}. We structure training around
+	the real diversity of Algerian farmers, the concrete situations they face
+	in the field, and the specific activities through which they learn and
+	apply new knowledge.
+	
+	% ============================================================
+	\subsection{Farmer Profiles and Needs}
+	\label{subsec:farmer-profiles-design}
+	
+	We identified in Section~\ref{subsec:typology-farmers} that Algerian farmers
+	are not a homogeneous group. They differ in experience, technological
+	readiness, educational background, and openness to change. We therefore
+	design three distinct training pathways, one for each farmer profile, as
+	shown in Table~\ref{tab:farmer-profiles-design}.
+	
+	
+	
+	
+	\begin{table}[H]
+		\centering
+		\caption{Farmer profiles and corresponding training design}
+		\label{tab:farmer-profiles-design}
+		\renewcommand{\arraystretch}{1.6}
+		\small
+		
+		\begin{tabular}{|p{3.2cm}|p{4.2cm}|p{4.2cm}|p{2.8cm}|}
+			\hline
+			
+			\cellcolor{headerblue}\textcolor{white}{\textbf{Profile}}
+			& \cellcolor{headerblue}\textcolor{white}{\textbf{Training logic}}
+			& \cellcolor{headerblue}\textcolor{white}{\textbf{Content format}}
+			& \cellcolor{headerblue}\textcolor{white}{\textbf{Gamification}}\\
+			\hline
+			
+			\textbf{Traditional Farmer}
+			
+			\vspace{0.3cm}
+			\centering
+			\circleimage{traditionel_farmer.png}
+			
+			&
+			Trust-building and gradual familiarization. Start from known practices before introducing digital tools.
+			&
+			Short visual content, arabic, minimal reading load.
+			&
+			Simple and non-competitive. Personal progress only.
+			\\
+			\hline
+			
+			\textbf{Transitioning Farmer}
+			
+			\vspace{0.3cm}
+			\centering
+			\circleimage{Transitioning_farmer.png}
+			
+			&
+			Evidence-based motivation. Show measurable gains from technology adoption using local comparative data.
+			&
+			Comparative scenarios, peer success stories, progressive data visualization.
+			&
+			Progression milestones and regional peer comparison.
+			\\
+			\hline
+			
+			\textbf{Innovative Farmer}
+			
+			\vspace{0.3cm}
+			\centering
+			\circleimage{innovative_farmer.png}
+			
+			&
+			Advanced decision support. Platform acts as a continuously updated agronomic companion.
+			&
+			IoT data interpretation, precision irrigation, yield forecast models.
+			&
+			Full layer: missions, leaderboard, expert-level badges.
+			\\
+			\hline
+			
+		\end{tabular}
+	\end{table}
+	
+	
+	
+	
+	
+	
+	
+	
+	% ============================================================
+	
+	% ============================================================
+	\subsection{Platform Services}
+	
+	Our platform is structured around three core services that translate the pedagogical 
+	principles of Place-Based Learning, Active Learning, and Gamification into concrete 
+	learning experiences. Each service addresses a distinct dimension of the farmer's 
+	learning journey: individual skill development, collective knowledge exchange, and 
+	on-demand decision support.
+	\subsubsection*{Service 1 — Challenges}
+	
+	The Challenges service is the primary active learning interface of the platform. It
+	delivers structured learning activities adapted to the farmer's profile, location, and
+	current agricultural season. Three types of activities are offered:
+	
+	\begin{itemize}
+		\item \textbf{Quizzes and multiple-choice questions (MCQs):} Short knowledge
+		verification activities tied to seasonal topics or recently reported field problems.
+		Questions are formulated in the farmer's preferred language (Arabic, French, or
+		English) and grounded in locally familiar crop and climate contexts.
+		
+		
+		
+		\item \textbf{Seasonal missions:} Daily collective challenges synchronized with
+		the regional agricultural calendar, encouraging farmers to engage with timely
+		agronomic topics before critical phases such as sowing, irrigation peaks, or harvest.
+		
+		\item \textbf{Task planning (to-do list):} Farmers can create and manage a
+		personal task list directly within the application. This feature allows them to
+		plan and organize their daily or weekly agricultural activities — such as
+		irrigation scheduling, fertilization, or pest monitoring — alongside their
+		learning challenges. By connecting learning objectives to concrete field tasks,
+		the to-do list reinforces the Place-Based Learning principle of grounding
+		knowledge in real, actionable situations.
+	\end{itemize}
+	
+	All Challenges are integrated into the gamification layer: completed activities generate
+	points, contribute to streak rewards, and may unlock progression badges as described
+	in Section~\ref{sec:gamified-design}.
+	
+	\subsubsection*{Service 2 — Community}
+	
+	The Community service provides a structured space for peer-to-peer knowledge exchange 
+	between farmers operating within the same agroclimatic zone. Rather than a generic 
+	social feed, the Community is organized around agricultural practice sharing and local 
+	knowledge co-construction, consistent with the fourth Place-Based Learning design 
+	principle described in Section~\ref{subsec:pbl-design-principles}.
+	
+	Farmers can:
+	
+	\begin{itemize}
+		\item \textbf{Share field observations:} photos, short descriptions of local 
+		practices, or seasonal tips validated by regional peers.
+		
+		\item \textbf{Respond to experience exchange scenarios:} contribute their own 
+		approach to a shared challenge and compare it with responses from nearby farmers.
+		
+		\item \textbf{Build the regional knowledge base:} validated contributions 
+		progressively form a living repository of locally grounded agricultural 
+		intelligence, supporting intergenerational knowledge transfer between experienced 
+		and young farmers.
+	\end{itemize}
+	
+	The Community service also functions as a fallback support channel: when a farmer 
+	faces a problem that requires human judgment rather than automated guidance, they 
+	can post a request for help directly to the community.
+	
+	\subsubsection*{Service 3 — Smart Help}
+	
+	The Smart Help service provides on-demand decision support and learning guidance at 
+	the moment farmers encounter real field problems. It offers two complementary 
+	assistance modes:
+	
+	\begin{itemize}
+		\item \textbf{AI Assistant (Gemini 2.5 via API):} A conversational assistant 
+		powered by the Gemini 2.5 large language model. The assistant can interpret 
+		reported symptoms and guide the farmer through a structured diagnostic process. 
+		It generates contextualized, explainable responses adapted to the farmer's 
+		territorial profile and preferred language. This mode is suited for connected 
+		environments where real-time API access is available.
+		
+		\item \textbf{Crop and Pest Photo Identification:} A visual scanning feature that enables farmers to take multiple photographs of a crop or pest directly within the application, upload them
+		for AI-based identification, and view the results within seconds.
+		
+		The system returns the identified disease or pest along with contextualized management recommendations
+		adapted to the farmer’s crop type, region, and current conditions. This mode is
+		particularly suited for field situations where describing a symptom in text is less
+		reliable than showing it visually.
+		
+	\end{itemize}
+	
+	Farmers can also direct their requests to community services, ensuring continued access to peer expertise as a complementary support layer.
+	
+	It is worth noting that the integration of IoT sensors and real-time environmental data represents a planned expansion of the platform. In the current version, learning activities and intelligent assistance responses are triggered based on situations reported by farmers rather than automated data.
+	
+	Together, these three services form an integrated learning environment where individual practice, collective knowledge, and intelligent support continuously reinforce each other throughout the growing season.
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Design of Gamified Learning Experience}
+	\label{sec:gamified-design}
+	
+	In this section, we present the complete gamified layer of our platform.
+	We organize gamification into four interconnected domains: engagement and
+	reward, challenge system, alert and risk system, and social and progression
+	system. Together, these domains form a coherent motivational infrastructure
+	that sustains the farmer's engagement over time and connects learning directly
+	to real field conditions \citep{Sailer2017, Koivisto2019}.
+	
+	\subsection{Motivation Mechanisms}
+	\label{subsec:motivation-mechanisms}
+	
+	We base our motivation design on two complementary logics \citep{Sailer2017}.
+	\textbf{Extrinsic motivation} is addressed through visible reward structures
+	such as points, badges, and progression levels. \textbf{Intrinsic motivation}
+	is cultivated through the meaningfulness of the challenges: solving a real
+	problem on one's own farm, earning recognition from regional peers, and seeing
+	one's competence grow across a season. We tie rewards not only to activity
+	completion but also to the quality of agricultural reasoning demonstrated,
+	ensuring that gamification reinforces learning rather than trivializing it \citep{Cerjak2025}.
+	
+	
+	To better support farmer engagement, the platform adapts motivational
+	mechanisms according to different farmer profiles and learning behaviors.
+	Traditional farmers are encouraged through simple and non-competitive rewards,
+	transitioning farmers are motivated through visible progression and structured
+	missions, while innovative farmers benefit from advanced competition and
+	regional recognition systems. This adaptive approach allows the gamification
+	design to remain meaningful for users with different levels of technological
+	adoption and farming experience.
+	
+	\subsection{Game Elements}
+	\label{subsec:game-elements}
+	
+	We structure the gamified learning experience into four domains. 
+	Table~\ref{tab:gamification-overview} presents all game elements organized by
+	domain, with their purpose, function fulfilled, and usage scenario.
+	\begin{table}[H]
+		\centering
+		\caption{Overview of the four gamification domains}
+		\label{tab:gamification-overview}
+		\renewcommand{\arraystretch}{1.5}
+		\small
+		\begin{tabular}{|p{3cm}|p{4.5cm}|p{5.5cm}|}
+			\hline
+			\rowcolor{headerblue}
+			\textcolor{white}{\textbf{Domain}}
+			& \textcolor{white}{\textbf{Key Elements}}
+			& \textcolor{white}{\textbf{Purpose}}\\
+			\hline
+			\rowcolor{rowlight}
+			\textbf{Domain 1:}\newline\textbf{Engagement \& Reward}
+			& Points, Streaks, Daily rewards
+			& Maintain daily engagement and reward consistent participation
+			through visible progress indicators.\\
+			\hline
+			\rowcolor{rowwhite}
+			\textbf{Domain 2:}\newline\textbf{Challenge System}
+			& Daily challenges, Weekly missions, Experience exchange scenarios
+			& Structure learning around meaningful agricultural problems adapted
+			to current field conditions.\\
+			\hline
+			\rowcolor{rowlight}
+			\textbf{Domain 3:}\newline\textbf{Alert \& Risk System}
+			& 3 level alert system:\newline
+			{\color{green!60!black}\rule{7pt}{7pt}}~Low risk\newline
+			{\color{orange}\rule{7pt}{7pt}}~Medium risk\newline
+			{\color{red}\rule{7pt}{7pt}}~High risk
+			& Connect platform to real-time IoT data and trigger appropriate
+			learning responses based on field conditions.\\
+			\hline
+			\rowcolor{rowwhite}
+			\textbf{Domain 4:}\newline\textbf{Social \& Progression}
+			& Badges, Progression levels, Regional leaderboard
+			& Provide social recognition and visible competence pathways to
+			sustain long-term motivation.\\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	% ============================================================
+	% DESCRIPTIVE TEXT PER DOMAIN
+	% ============================================================
+	
+	\paragraph{Domain 1 --- Engagement \& Reward.}
+	We design this domain to build a daily learning habit. Points reward every
+	completed activity and correct response, resetting each agricultural season
+	to keep competition fresh. Streaks encourage farmers to return every day by
+	rewarding consistent engagement. Immediate feedback, generated by the AI
+	assistant after each activity, ensures that every interaction produces a
+	concrete learning outcome: the farmer understands not only whether their
+	answer was correct, but why, and what they can do differently on their farm.
+	
+	\paragraph{Domain 2 --- Challenge System.}
+	We design this domain to structure learning around meaningful and contextual
+	agricultural problems. Daily challenges are triggered by real IoT sensor data
+	and adapted to the farmer's current field conditions. Weekly missions connect
+	individual learning to community-wide seasonal objectives, creating collective
+	engagement across the regional farming community. Experience exchange scenarios
+	allow farmers to share and learn from peer field experiences within the same
+	agroclimatic zone, building a trusted community knowledge base.
+	
+	\paragraph{Domain 3 --- Alert \& Risk Level System.}
+	We design this domain to connect the platform directly to real-time field
+	conditions. The three-level alert system ensures that learning is triggered
+	at the moment it is most relevant. A green alert informs and prepares the
+	farmer through an advisory notification. An orange alert activates a crisis
+	scenario guided by the AI assistant when conditions require an immediate
+	decision. A red alert delivers an urgent push notification with emergency
+	guidance when a critical threshold is crossed on the farm.
+	
+	\paragraph{Domain 4 --- Social \& Progression.}
+	We design this domain to make competence visible and socially recognized over
+	the long term. Badges signal domain-specific expertise to the regional peer
+	community. Progression levels provide a structured pathway from foundational
+	to advanced content within each agricultural domain. The regional leaderboard
+	stimulates healthy peer competition and benchmarking at the end of each mission
+	or season, supporting the most engaged farmer profiles.
+	
+	
+	
+	
+	\section{Atmospheric Adaptation and Weather-Aware Learning}
+	
+	\subsection{Integration of Hyperlocal Weather Conditions}
+	
+	Agricultural decisions are strongly influenced by atmospheric conditions. Temperature, 
+	humidity, wind speed, precipitation, and light intensity directly affect crop growth, 
+	irrigation needs, pest pressure, and the feasibility of field operations. For this 
+	reason, our platform integrates weather data as a core contextual input that shapes 
+	the learning experience delivered to each farmer.
+	
+	In the current version of the platform, weather data is retrieved through a public 
+	meteorological API based on the farmer's registered location (wilaya and daïra). 
+	This allows the system to adapt its content and challenges to the actual atmospheric 
+	conditions of the farmer's region without requiring on-farm sensor infrastructure.
+	
+	
+	
+	The following atmospheric parameters are used by the platform:
+	
+	\begin{itemize}
+		\item \textbf{Temperature and humidity:} used to assess heat stress risk, 
+		estimate evapotranspiration, and adapt irrigation-related learning content.
+		
+		\item \textbf{Precipitation:} integrated into seasonal challenge triggers 
+		and water management scenarios.
+		\item \textbf{Light intensity:} used to contextualize photosynthesis-related 
+		content and greenhouse management activities.
+	\end{itemize}
+	
+	The integration of on-farm sensor stations — including temperature, humidity, and 
+	light sensors connected via a microcontroller such as the ESP32 using the MQTT 
+	protocol — represents a planned extension of the platform. In this future 
+	architecture, sensor data would be transmitted in JSON format to the mobile 
+	client application, enabling real-time, farm-level atmospheric monitoring. This 
+	IoT layer remains a key direction for future development, as discussed in the 
+	perspectives of this work.
+	
+	\subsection{Weather-Adapted Learning Challenges}
+	
+	A central design decision of our platform is that learning activities are not 
+	static but dynamically adjusted to reflect the atmospheric conditions of the 
+	farmer's region at the time of engagement.
+	
+	%	\textbf{Activities adjusted to current atmospheric conditions.}
+	%	Learning challenges are generated based on the weather data retrieved for the 
+	%	farmer's registered location. When atmospheric parameters indicate a specific 
+	%	condition — such as elevated temperatures, low humidity, or an incoming 
+	%	precipitation event — the platform adapts the type and content of the activity 
+	%	accordingly.
+	
+	%	\textbf{Connection between weather and agricultural decisions.}
+	%	Each challenge explicitly links the observed atmospheric condition to a concrete 
+	%	agricultural decision, developing the farmer's capacity to reason from 
+	%	environmental data toward appropriate field actions 
+	%	(Section~\ref{subsec:active_learning}).
+	
+	\textbf{Learning from regions familiar with specific conditions.}
+	Challenges and scenarios are drawn from farmers operating in the same 
+	agroclimatic zone, ensuring that atmospheric adaptation is not only 
+	meteorological but also cultural and agronomic, reinforcing the Place-Based 
+	Learning principle of contextualized content (Section~\ref{subsec:pbl-design-principles}).
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Conceptual Model of the Solution}
+	
+	This section presents the conceptual model that underlies our mobile application.
+	It describes the learning ecosystem within which the farmer operates, the
+	interaction model that governs how learning unfolds, and the system architecture
+	that supports the application technically.
+	
+	\subsection{Learning Ecosystem}
+	
+	The learning ecosystem of our solution is built entirely around the mobile
+	application. It is not merely a content delivery tool — it is the central
+	environment through which the farmer accesses all learning services, receives
+	contextual challenges, interacts with the community, and consults the Smart
+	Help assistant.
+	
+	The ecosystem is organized around four interconnected elements:
+	
+	\textbf{The farmer} is the primary actor. Through the mobile application, the
+	farmer engages with learning activities, reports field problems, shares practices
+	with peers, and tracks their own progress over time.
+	
+	\textbf{The mobile application} serves as the pedagogical engine. It adapts
+	challenges and content to the farmer's registered location, crop type, farming
+	profile, and current atmospheric conditions. It also manages the gamification
+	layer, including points, badges, streaks, and the regional leaderboard.
+	
+	\textbf{The community} connects farmers operating within the same agroclimatic
+	zone. Through the mobile application, farmers exchange field experiences, validate
+	local practices, and contribute to a shared regional knowledge base.
+	
+	\textbf{The Smart Help assistant} provides on-demand decision support directly within the mobile
+	application through two complementary modes: a conversational AI assistant powered by the
+	Gemini 2.5 API, and a visual crop and pest identification feature that allows farmers to upload
+	field photographs and receive identification results within seconds. Both modes generate
+	contextually adapted responses based on the farmer’s territorial profile, crop type, and current
+	atmospheric conditions.
+	
+	Together, these four elements form a participatory and adaptive learning ecosystem
+	in which knowledge flows continuously between the farmer, the community, and the
+	mobile application.
+	
+	
+	To better illustrate how the platform adapts learning experiences to different farmer profiles, inquiry intentions, and contextual factors, Figure \ref{Overview of the Farmer Personalization Process }   presents an overview of the farmer personalization process.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{personalization_process.png}
+		\caption{ Overview of the Farmer Personalization Process.}
+		\label{Overview of the Farmer Personalization Process }
+	\end{figure}
+	
+	
+	
+	
+	
+	\subsection{Interaction Model}
+	
+	The interaction model describes how the farmer engages with the mobile application
+	across two complementary logics.
+	
+	\textbf{Farmer $\rightarrow$ Application $\rightarrow$ AI response.}
+	When a farmer encounters a problem in the field, such as symptoms of crop disease, irrigation issues, or farming difficulties, they report the problem via the mobile app. They then request assistance from the AI ​​assistant. The assistant provides a recommendation, guidance, or contextual explanation, which the farmer receives instantly within the app. This interaction supports real-time agricultural decision-making and enables farmers to learn directly from their own farming experiences.
+	
+	\textbf{Farmer $\rightarrow$ Challenge/Quiz $\rightarrow$ Feedback $\rightarrow$
+		Progress.}
+	In parallel, the mobile application continuously suggests educational resources and interactive challenges related to smart farming topics such as weather management, soil health, irrigation, fertilization, and crop rotation.
+	
+	The farmer interacts with lessons, quizzes, seasonal challenges, and feedback, and receives instant feedback after each activity. Successfully completed activities contribute to the farmer's progress by updating experience points, achievements, badges, and learning status within the gamification layer.
+	
+	
+	\textbf{Farmer $\rightarrow$  Weather Information $\rightarrow$ Agricultural Action .}
+	
+	Additionally, the weather module provides contextual weather forecasts and agricultural indicators relevant to farming activities. Farmers consult weather information to support irrigation planning, crop monitoring, and seasonal farming decisions, improving anticipation and reducing uncertainty in agricultural practices
+	
+	\textbf{Farmer $\rightarrow$ Community $\rightarrow$ Discussion $\rightarrow$
+		Knowledge Sharing.}
+	
+	The application also promotes collaborative learning through its community module. Farmers can publish experiences, ask questions, participate in discussions, and exchange agricultural practices with other users. This interaction encourages peer-to-peer knowledge sharing and strengthens collective learning among farmers facing similar agricultural conditions.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{Main_Interaction.png}
+		\caption{Main Interaction Mechanisms of the Proposed Application}
+		\label{fig: Main_Interaction  }
+	\end{figure}
+	These interaction mechanisms operate simultaneously and complement each other: the AI assistance loop supports reactive problem solving, the learning and challenge loop promotes proactive skill development, the weather module improves agricultural planning, and the community module reinforces collaborative knowledge sharing among farmers.
+	
+	\subsection{System Architecture}
+	
+	The system architecture of the mobile application is structured around four
+	components. The first two are fully implemented in the current version; the
+	last two represent planned future extensions.
+	
+	\textbf{Mobile application (client):}
+	The mobile application is the sole interface between the farmer and the system.
+	It delivers learning content, manages gamification interactions, handles community
+	exchanges, and routes Smart Help requests. It is designed to supporting partial offline functionality to ensure accessibility
+	in rural areas with limited connectivity.
+	
+	\textbf{Server application with generative AI:}
+	The server component manages user profiles, territorial data, and learning activity logic. 
+	
+	It integrates the Gemini 2.5 API to power the conversational AI assistant and the visual crop and pest identification feature, processing uploaded field photographs and returning identification results with contextually adapted management recommendations. Responses are consistent, contextually adapted, and linguistically appropriate for Algerian farmers.
+	
+	\textbf{Pre-trained Tutor Agent (future extension):}
+	A planned extension involves the development of a tutor agent specifically
+	fine-tuned on Algerian agricultural content, covering local crop systems,
+	regional climate conditions, traditional farming practices, and nationally
+	relevant extension knowledge. Unlike the general-purpose Gemini model, this
+	agent would be optimized for low-connectivity environments, operating with
+	reduced latency and without requiring a live API connection. Its development
+	represents a key direction for future work.
+	
+	\textbf{Atmospheric sensor stations (IoT — future extension):}
+	In the current version, atmospheric data is retrieved through a public
+	meteorological API based on the farmer's registered location. A planned
+	extension involves the deployment of on-farm sensor stations equipped with
+	temperature, humidity, and light sensors, connected via an ESP32 microcontroller
+	using the MQTT protocol. Sensor readings would be transmitted in JSON format
+	to the server, enabling farm-level environmental monitoring and triggering
+	learning activities based on actual field conditions rather than regional
+	approximations.
+	
+	\section{Conclusion}
+	
+	This chapter translated the pedagogical foundations established in the previous
+	chapters into a concrete and operational design. Building on the principles of
+	Place-Based Learning, Active Learning, and Gamification, we designed a mobile
+	application whose primary role is to support learning among young Algerian
+	farmers transitioning toward smart agriculture.
+	
+	To serve this learning objective, the application is organized around three
+	core services — Challenges, Community, and Smart Help — each addressing a
+	distinct dimension of the farmer's learning journey: individual skill
+	development, collective knowledge exchange, and on-demand decision support.
+	These services are not independent modules but complementary components of
+	a single integrated learning experience.
+	
+	The atmospheric adaptation layer and the planned extensions toward a locally
+	fine-tuned tutor agent and IoT sensor infrastructure confirm that this
+	application is conceived as an evolving system, designed to deepen its
+	contextual grounding and grow alongside the needs of its users.
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\chapter{Implementation of a Place-Based
+		Mobile Learning System for Smart
+		Agriculture}
+	\label{chap:implementation}
+	
+	% ============================================================
+	\section{Introduction}
+	\label{sec:chap5-intro}
+	
+	This chapter presents the implementation of the Place-Based Learning platform
+	designed in Chapter~4. We move from conceptual decisions to concrete
+	realizations, describing how the system was analyzed, designed, and built.
+	We begin with a conceptual analysis of the system's functional and static
+	structure, then detail the UX design process followed to build the mobile
+	application, and finally present the technical implementation of the platform.
+	
+	% ============================================================
+	\section{Conceptual Analysis}
+	\label{sec:conceptual-analysis}
+	
+	In this section, we analyze the system from two complementary perspectives.
+	We first examine its functional structure --- the use cases and interactions
+	that define what the system does --- before describing its static structure ---
+	the entities and relationships that define how the system is organized.
+	
+	% ------------------------------------------------------------
+	\subsection{Functional Analysis}
+	\label{subsec:functional-analysis}
+	
+	We present here the functional analysis of our platform through use case
+	diagrams. This analysis identifies the main actors of the system and the
+	functions they can perform, providing a clear picture of the system's
+	behavioral boundaries and the interactions between users and the platform.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{use_case-diagram.png}
+		\caption{use case diagram}
+		\label{fig: use case diagram  }
+	\end{figure}
+	
+	
+	% ------------------------------------------------------------
+	\subsection{Static Analysis}
+	\label{subsec:static-analysis}
+	
+	We present here the static analysis of our platform through class diagrams.
+	This analysis describes the structure of the system in terms of entities,
+	their attributes, and the relationships between them, forming the conceptual
+	foundation upon which the implementation is built.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{class-diagram.png}
+		\caption{class diagram}
+		\label{fig: diagramme de classe  }
+	\end{figure}
+	
+	% ============================================================
+	\section{UX Design Process}
+	\label{sec:ux-design}
+	
+	In this section, we describe the UX design process we followed to build the
+	mobile application. We present the technologies we selected, then walk through
+	the three stages of the design process --- sketching, wireframing, and
+	storyboarding --- before presenting the final application demonstration.
+	
+	
+	\subsection{Mobile App Design Process}
+	\label{subsec:design-process}
+	
+	We structured the design of the mobile application around four progressive
+	stages, moving from rough hand-drawn concepts to detailed interactive
+	prototypes.
+	
+	Each stage allowed us to validate design decisions before
+	committing to the next level of detail. 
+	
+	The Figure \ref{:design-process } illustrates this 
+	design process.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{designe-process.png}
+		\caption{ Mobile app design process.}
+		\label{:design-process }
+	\end{figure}
+	
+	% ............................................................
+	\subsubsection{Sketching}
+	\label{subsubsec:sketching}
+	
+	We began the design process with low-fidelity paper sketches, a preliminary phase commonly referred to as “sketching” in application design \citep*{crump2016sketching}. This stage allowed us to rapidly explore different layout options and gather inspiration for the main screens and overall structure of the mobile application.
+	The following figure \ref{fig: Sketching } presents the sketching of our mobile application during brainstorming.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{Sketching.jpg}
+		\caption{Sketching of our mobile application during brainstorming.}
+		\label{fig: Sketching }
+	\end{figure}
+	
+	% ............................................................
+	\subsubsection{Wireframing}
+	\label{subsubsec:wireframing}
+	
+	Wireframes play a key role in the mobile app design process. As defined by \cite{looka_wireframe_2023}, they provide simplified visual representations of an application's layout and structure, helping teams organize screens and define user interactions early on, without worrying about visual details. In this project, low-fidelity wireframes were created to get a clear overview of the main screens and user flow of the agricultural application.
+	The following figure \ref{fig: Wireframe } presents the Low Fidelity Wireframes of the proposed application.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{ Wireframe.png}
+		\caption{Wireframe of our application}
+		\label{fig: Wireframe }
+	\end{figure}
+	
+	% ............................................................
+	\subsubsection{Storyboards}
+	\label{subsubsec:storyboards}
+	
+A storyboard acts as a visual blueprint, laying out the key ideas and structure of a planned experience. It utilizes a sequence of illustrations, images, or screens to provide a pre-visualization
+and establish the order of events. This allows for early feedback and refinement before the actual experience is created..
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{storyboard.png}
+		\caption{Storyboards of our application}
+		\label{fig: Storyboards }
+	\end{figure}
+	
+	% ------------------------------------------------------------
+	\subsection{Mobile App Demonstration}
+	\label{subsec:app-demonstration}
+
+	This section presents the key interfaces of the \textit{Smart Agri Learning} mobile application. Each subsection illustrates a core functional module of the platform, demonstrating how Place-Based Learning principles are operationalized through concrete design choices and interactive features.
+	
+	%------------------------------------------------------------------
+	\paragraph{Territorial Registration}\
+	%------------------------------------------------------------------
+	
+	The user journey begins with a multi-step registration process where farmers provide personal and territorial information, including their province (\textit{wilaya}), commune, farm size, farming mode, and crop type. This territorial profiling enables the platform to personalize learning content according to the farmer's local agricultural context. By grounding learning activities in the learner's environment, the platform operationalizes the core principle of Place-Based Learning.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{login.jpg}
+			\caption{login}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Registration Step 1.jpg}
+			\caption{Registration Step 1}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Registration Step 2.jpg}
+			\caption{Registration Step 2}
+		\end{subfigure}
+			\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Registration Step 3.jpg}
+			\caption{Registration Step 3}
+		\end{subfigure}
+		\caption{Territorial registration process.}
+		\label{fig:registration}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+		\paragraph{Home Dashboard}\
+	%------------------------------------------------------------------
+	
+	After authentication, users access the home dashboard, which serves as the central hub of the platform. The dashboard presents daily learning tasks, progress indicators, weather information, and personalized recommendations. The content displayed is adapted to the farmer's location and agricultural profile, ensuring that learning remains relevant to local farming challenges and opportunities.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.40\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{login.jpg}
+			\caption{login}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.40\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Main dashboard.jpg}
+			\caption{Main dashboard}
+		\end{subfigure}
+		\caption{Learning dashboard: authentication and personalized daily task hub.}
+		\label{fig:dashboard}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+	\paragraph{Challenge and Quiz Interface}\
+	%------------------------------------------------------------------
+	
+	The learning module includes interactive challenges and quizzes covering topics such as weather management, soil health, crop cultivation, pest management, irrigation, and fertilizers. These activities transform theoretical knowledge into practical problem-solving experiences. Through gamification elements such as points, progress tracking, and challenge completion, the platform encourages active participation and continuous engagement.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{challenges.jpg}
+			\caption{Challenge list}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{challenge.jpg}
+			\caption{Challenge}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{quizz.jpg}
+			\caption{Quiz question}
+		\end{subfigure}
+		\caption{Challenge and quiz interface: interactive knowledge assessment and gamified learning.}
+		\label{fig:quiz}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+		\paragraph{Seeking Help }\
+	%------------------------------------------------------------------
+	
+The Seeking Help feature enables farmers to access support through multiple channels whenever they encounter agricultural challenges. Farmers can seek assistance from the AI Assistant by asking questions related to farming practices and receiving personalized recommendations based on their location and farming conditions. They can also request help from the Community, where they can interact with other farmers and experts, share experiences, and exchange practical solutions.
+
+In addition, farmers can use the Crop Disease Scanner by uploading a photo of a crop. The system analyzes the image to detect potential diseases and provides relevant recommendations for treatment and prevention. By combining artificial intelligence, community knowledge, and image-based disease detection, the platform offers comprehensive support to help farmers make informed decisions and improve their agricultural practices.
+
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{ask ai.jpg}
+			\caption{Assistant greeting}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Contextual conversation.jpg}
+			\caption{Contextual conversation}
+		\end{subfigure}
+	    \hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{scan.jpg}
+			\caption{Crop Disease Scanner}
+		\end{subfigure}
+		\caption{Seeking Help.}
+		\label{fig:assistant}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+	\paragraph{Community Exchange Space}\
+	%------------------------------------------------------------------
+	
+	The community module enables farmers to share experiences, discuss challenges, and exchange solutions with peers. Users can create posts, participate in discussions, and organize local events. This collaborative environment promotes social learning and knowledge co-construction, which are essential dimensions of Place-Based Learning. Farmers learn not only from the platform but also from the collective experiences of their local agricultural community.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Contextual conversation.jpg}
+			\caption{Contextual conversation}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Posts.jpg}
+			\caption{Posts and post creation}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Event.jpg}
+			\caption{Events }
+		\end{subfigure}
+			\hfill
+		\begin{subfigure}[b]{0.28\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Event creation.jpg}
+			\caption{Event creation}
+		\end{subfigure}
+		\caption{Community exchange space: peer knowledge sharing, posts, and local event organisation.}
+		\label{fig:community}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+		\paragraph{Weather and Environmental Awareness}\
+	%------------------------------------------------------------------
+	
+	The weather screen provides localized environmental information, including temperature, humidity, wind speed, and forecasts. This feature helps farmers connect learning content with real-time environmental conditions, strengthening the relationship between knowledge acquisition and local agricultural decision-making.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.40\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Weathr.jpg}
+			\caption{Current weather}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.40\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Main dashboard.jpg}
+			\caption{Dashboard weather widget}
+		\end{subfigure}
+		\caption{Weather and environmental awareness: real-time localized meteorological information.}
+		\label{fig:weather}
+	\end{figure}
+	
+	%------------------------------------------------------------------
+	\paragraph{User Profile and Progress Tracking}\
+	%------------------------------------------------------------------
+	
+	The profile section allows users to monitor their learning progress, accumulated points, achievements, and personal information. This feature supports self-regulated learning by encouraging reflection on learning outcomes and continuous improvement.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.40\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{profil.jpg}
+			\caption{Profile and quiz progress}
+		\end{subfigure}
+	
+		\caption{User profile and progress tracking: accumulated points, rank, and personal agricultural details.}
+		\label{fig:profile}
+	\end{figure}
+	
+
+	
+	
+	
+	
+	
+	% ============================================================
+	\section{System Implementation}
+	\label{sec:system-implementation}
+	
+	In this section, we describe the technical implementation of the platform's
+	backend and infrastructure. We present the technologies and tools selected
+	for development, and detail the deployment architecture that supports the
+	mobile application.
+	
+	% ------------------------------------------------------------
+	\subsection{Technologies Used}
+	\label{subsec:tech-stack}
+	
+	We present in this section the main tools and technologies used to develop
+	our platform. Table~\ref{tab:tech-stack} summarizes each tool with its
+	logo, name, and role in the system.
+	
+	
+	%====================================================
+	% Couleurs
+	%====================================================
+	\definecolor{headerblue}{RGB}{18,52,86}
+	\definecolor{lightblue}{RGB}{230,240,250}
+	\definecolor{borderblue}{RGB}{120,150,180}
+	
+	%====================================================
+	% Tableau amélioré
+	%====================================================
+	
+	\begin{table}[H]
+		\centering
+		\caption{Tools and Technologies Used in the Development of the Platform}
+		\label{tab:tech-stack}
+		
+		\renewcommand{\arraystretch}{2.2}
+		\setlength{\tabcolsep}{10pt}
+		
+		\small
+		
+		\begin{tabular}{
+				>{\centering\arraybackslash}m{2cm}
+				>{\centering\arraybackslash}m{3.2cm}
+				m{8.5cm}
+			}
+			
+			\rowcolor{headerblue}
+			\color{white}\textbf{Logo} &
+			\color{white}\textbf{Technology} &
+			\color{white}\textbf{Description} \\
+			
+			\specialrule{1.2pt}{0pt}{0pt}
+			
+			%------------------------------------------------
+			\rowcolor{lightblue}
+			\includegraphics[width=1cm]{logo-androidstudio}
+			&
+			\textbf{Android Studio}
+			&
+			Official IDE for Android development used to design, code,
+			debug, and test the mobile application. \\
+			
+			\midrule
+			
+			%------------------------------------------------
+			\includegraphics[width=1cm]{logo-java}
+			&
+			\textbf{Java}
+			&
+			Main programming language used to develop the Android application
+			and implement business logic functionalities. \\
+			
+			\midrule
+			
+			%------------------------------------------------
+			\rowcolor{lightblue}
+			\includegraphics[width=1cm]{logo-firebase}
+			&
+			\textbf{Firebase}
+			&
+			Cloud platform used for authentication, real-time database,
+			and secure data storage with offline synchronization support. \\
+			
+			\midrule
+			
+			%------------------------------------------------
+			\includegraphics[width=1cm]{logo-figma}
+			&
+			\textbf{Figma}
+			&
+			UI/UX collaborative design tool used for wireframes,
+			interface prototyping, and high-fidelity mockups. \\
+			
+			\midrule
+			
+			%------------------------------------------------
+			\rowcolor{lightblue}
+			\includegraphics[width=1cm]{logo-json}
+			&
+			\textbf{JSON}
+			&
+			Lightweight data exchange format used for transmitting
+			and structuring information between the application,
+			Firebase, and APIs. \\
+			
+			\specialrule{1.2pt}{0pt}{0pt}
+			
+		\end{tabular}
+	\end{table}
+	
+	
+	% ------------------------------------------------------------
+	\subsection{Deployment Architecture}
+	\label{subsec:deployment-architecture}
+	
+	We describe here the deployment architecture of the system, showing how the
+	different components --- the mobile client, the backend server, the AI
+	assistant, and the IoT sensor network --- are organized and connected in the
+	production environment.
+	
+	% ============================================================
+	\section{Conclusion}
+	\label{sec:chap5-conclusion}
+	
+	In this chapter, we presented the full implementation of our Place-Based
+	Learning platform, from the conceptual analysis of its structure to the
+	final mobile application and deployment architecture. The implementation
+	translates the design decisions of Chapter~4 into a working system that
+	delivers contextualized, gamified, and AI-supported agricultural learning
+	experiences to young Algerian farmers. The following chapter presents the
+	experimentation and evaluation of the platform with real users.
+	
+	
+	
+	
+	
+	
+	%% ============================================================
+	%%  General Conclusion
+	%%  Place-Based Learning for Engaging Young Farmers
+	%%  in Smart Agriculture
+	%% ============================================================
+	
+	\chapter*{General Conclusion}
+	\addcontentsline{toc}{chapter}{General Conclusion}
+	\markboth{General Conclusion}{General Conclusion}
+	
+	% ─────────────────────────────────────────────────────────────
+	\section*{Conclusion}
+	% ─────────────────────────────────────────────────────────────
+	
+	This work set out to answer a central question: \textit{how can place-based
+		digital learning environments enhance young farmers' engagement in smart
+		agriculture?} In response, we designed and implemented a mobile learning
+	platform that situates every interaction within the farmer's actual
+	agricultural context --- their region, crop type, agroclimatic conditions,
+	and community --- combining Place-Based Learning, Active Learning, and
+	Gamification with generative AI assistance. The platform delivers three
+	integrated services: place-based agricultural Challenges adapted to real
+	field conditions, a peer Community for knowledge exchange within the same
+	agroclimatic zone, and a Smart Help assistant offering both conversational
+	AI guidance and visual crop and pest identification from field photographs.
+	Together, these services form a continuous learning loop connecting the
+	farmer, the peer community, and intelligent decision support in a locally
+	grounded ecosystem.
+	
+	The platform was designed through a rigorous methodology --- from farmer
+	profile analysis and theoretical grounding through use case modeling,
+	wireframing, and storyboarding --- and implemented as an Android application
+	using Java, Firebase, and the Gemini~2.5 API\@. The result is a working
+	system that demonstrates the feasibility of place-based, AI-supported
+	agricultural learning at the scale of individual farmers and local
+	communities.
+	
+	% ─────────────────────────────────────────────────────────────
+	\section*{Perspectives and Future Work}
+	% ─────────────────────────────────────────────────────────────
+	
+	Several directions emerge naturally from the current work and open concrete
+	paths for future development and research.
+	
+	\begin{itemize}
+		
+		\item \textbf{IoT Atmospheric Sensor Stations.}
+		In the current version, atmospheric data is retrieved through a public
+		meteorological API based on the farmer's registered location, providing
+		regional rather than farm-level precision. A planned extension involves
+		deploying on-farm sensor stations equipped with temperature, humidity, and
+		light sensors connected via an ESP32 microcontroller using the MQTT
+		protocol, enabling real-time field-level environmental data to trigger
+		learning activities and diagnostic alerts directly from the farmer's own
+		land.
+		
+		\item \textbf{Pre-trained Agricultural Tutor Agent.}
+		A key future direction is the development of a dedicated language model
+		fine-tuned exclusively on Algerian agricultural data --- local crop systems,
+		regional climate profiles, national extension knowledge, and traditional
+		farming practices. Unlike the general-purpose Gemini model used in the
+		current version, such an agent would provide tighter domain control, reduce
+		hallucination risks on locally specific content, and operate with reduced
+		latency in low-connectivity environments.
+		
+		\item \textbf{Significant Platform Development.}
+		Beyond infrastructure extensions, the platform itself has significant room
+		for functional enrichment: deeper personalization of the gamification layer
+		across farmer profiles, more granular progress tracking, expanded diagnostic
+		capabilities in the Smart Help service, and tighter integration between the
+		Alert and Risk System and the learning activity engine.
+		
+		\item \textbf{Enriching the Knowledge Base.}
+		The quality of AI-generated guidance depends directly on the depth and local
+		validity of the underlying knowledge base. Future work should systematically
+		enrich it through structured expert interviews with agronomists and extension
+		agents, digitization of traditional agricultural practices, and field studies
+		conducted across different agroclimatic zones of Algeria.
+		
+		\item \textbf{Expansion to Other Agricultural Domains.}
+		The current platform focuses on crop-based farming. A natural extension is
+		to adapt the learning ecosystem to other agricultural sectors, particularly
+		beekeeping and livestock raising, which represent significant components of
+		Algerian rural livelihoods and face similar challenges of knowledge transfer
+		and digital adoption.
+		
+		\item \textbf{Long-term Impact Assessment.}
+		Short-term engagement metrics are insufficient to evaluate whether the
+		platform produces durable changes in farming practice. Future research should
+		conduct longitudinal studies tracking cohorts of farmers across full
+		agricultural seasons, measuring behavioral change in irrigation, pest
+		management, and input use, as well as impact on yield and sustainability
+		indicators.
+		
+		\item \textbf{Colloquial Arabic and Tamazight Language Support.}
+		Language accessibility is a critical barrier to adoption in Algerian rural
+		contexts. A major future direction is the full integration of Darja
+		(Algerian colloquial Arabic) and Tamazight across all platform content ---
+		challenges, feedback, Smart Help responses, and community interactions ---
+		to ensure that the platform is genuinely accessible to farmers regardless
+		of their formal literacy level.
+		
+	\end{itemize}
+	
+	
+	
+	
+	Ultimately, this work demonstrates that the challenge of engaging young
+	farmers in smart agriculture is not primarily technological. It is
+	pedagogical, cultural, and territorial. A platform that speaks to a farmer
+	in their language --- whether Modern Standard Arabic, Darja, or Tamazight
+	--- about their crops, in their climate, and at the right moment in their
+	season, is not merely more convenient: it is more meaningful. Place-Based
+	Learning provides the conceptual foundation for building that relevance into
+	every interaction, and this platform is a first, concrete step toward making
+	it a reality for young Algerian farmers.
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	% ==============================================
+	% BIBLIOGRAPHY
+	% ==============================================
+	\bibliographystyle{apalike}
+	\bibliography{references}
+	
+	
+	
+	
+	
+\end{document}
+
+
+
+
+
+
+
+

@@ -1,0 +1,53 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 8 items.
+The style file: apalike.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--entry type for "crump2016sketching" isn't style-file defined
+--line 532 of file references.bib
+Warning--entry type for "looka_wireframe_2023" isn't style-file defined
+--line 539 of file references.bib
+You've used 52 entries,
+            1935 wiz_defined-function locations,
+            828 strings with 13796 characters,
+and the built_in function-call counts, 19885 in all, are:
+= -- 1967
+> -- 799
+< -- 34
++ -- 277
+- -- 263
+* -- 1700
+:= -- 3523
+add.period$ -- 161
+call.type$ -- 52
+change.case$ -- 388
+chr.to.int$ -- 52
+cite$ -- 52
+duplicate$ -- 735
+empty$ -- 1374
+format.name$ -- 341
+if$ -- 3821
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 52
+newline$ -- 266
+num.names$ -- 158
+pop$ -- 292
+preamble$ -- 1
+purify$ -- 390
+quote$ -- 0
+skip$ -- 569
+stack$ -- 0
+substring$ -- 1390
+swap$ -- 68
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 306
+warning$ -- 0
+while$ -- 173
+width$ -- 0
+write$ -- 677
+(There were 2 warnings)

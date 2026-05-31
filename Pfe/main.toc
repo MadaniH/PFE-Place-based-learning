@@ -1,0 +1,148 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Abstract}{i}{chapter*.1}%
+\contentsline {chapter}{Résumé}{ii}{chapter*.2}%
+\contentsline {chapter}{List of Abbreviations}{x}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}General Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Context and Motivation}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Problem Statement}{1}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Our Contribution}{2}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Thesis Organization}{2}{subsection.1.1.4}%
+\contentsline {chapter}{\numberline {2}Analysis of the Agricultural Context and Farmers' Profiles in Algeria}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Agricultural Context and Farmers' Profiles}{4}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Current Situation of the Agricultural Sector}{4}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Challenges of Transition to Smart Agriculture}{5}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Limitations of the Current Agricultural Model}{6}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Demographic Characteristics}{6}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Typology of Farmers}{7}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Focus on Young Farmers}{9}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.2.7}Farmer Needs in Smart Agriculture}{9}{subsection.2.2.7}%
+\contentsline {paragraph}{Access to Relevant and Localized Information}{9}{subsection.2.2.7}%
+\contentsline {paragraph}{Practical Decision Support}{9}{subsection.2.2.7}%
+\contentsline {paragraph}{Continuous Learning Opportunities}{9}{subsection.2.2.7}%
+\contentsline {paragraph}{Community and Peer Knowledge Exchange}{10}{subsection.2.2.7}%
+\contentsline {section}{\numberline {2.3}Learning Practices and Farmers' Needs}{10}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Current Learning Methods}{10}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Limitations of Learning Methods}{11}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Learning Needs}{11}{subsection.2.3.3}%
+\contentsline {paragraph}{Contextualized Content}{11}{subsection.2.3.3}%
+\contentsline {paragraph}{Practice-Oriented Learning}{11}{subsection.2.3.3}%
+\contentsline {paragraph}{Integration of Local Knowledge}{12}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Technological Accessibility and Existing Solutions}{12}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Access to Technological Equipment}{12}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Use of Digital Technologies}{12}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Technological Limitations}{13}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Existing Agricultural Applications}{14}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Limitations of Existing Solutions}{14}{subsection.2.4.5}%
+\contentsline {section}{\numberline {2.5}Global System Diagnosis}{15}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Farmer-related Constraints}{15}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Learning-related Constraints}{16}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Technological Constraints}{16}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Collaborative Constraints}{17}{subsection.2.5.4}%
+\contentsline {section}{\numberline {2.6}Our Mission and Proposed Approach}{17}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Main Identified Limitation}{17}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Project Objective}{18}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Approach Justification}{18}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Proposed Solution: Place-Based Learning for Smart Agriculture}{18}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}Integration with Smart Agriculture}{19}{subsection.2.6.5}%
+\contentsline {subsection}{\numberline {2.6.6}Solution Vision}{19}{subsection.2.6.6}%
+\contentsline {subsection}{\numberline {2.6.7}Project Contribution}{19}{subsection.2.6.7}%
+\contentsline {section}{\numberline {2.7}Conclusion}{19}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Active and Playful Digital Learning for Smart Agriculture}{21}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Limitations of Traditional Learning and Evaluation}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Limits of Knowledge-Based Evaluation}{21}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Lack of Practical Competency Development}{22}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Absence of Continuous Feedback}{23}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Active Learning in Agricultural Education}{23}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Definition and Principles}{23}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Typology of Active Learning Approaches}{24}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Positioning of Related Approaches}{25}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Application in Smart Agriculture}{26}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4} Playful Learning and Gamification}{27}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1} Definition of Gamification}{27}{subsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.1.1}Gamification Mechanisms}{27}{subsubsection.3.4.1.1}%
+\contentsline {subsection}{\numberline {3.4.2} Application in Agriculture}{28}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Impact on Engagement}{29}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5} Place-Based Learning: Theoretical Foundations}{30}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1} Definition and Characteristics}{30}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2} Principles of Place-Based Learning}{30}{subsection.3.5.2}%
+\contentsline {paragraph}{Learning Anchored in Real Local Context}{30}{subsection.3.5.2}%
+\contentsline {paragraph}{Mobilization of Local Resources and Practices}{30}{subsection.3.5.2}%
+\contentsline {paragraph}{Connection to Social, Economic, Cultural, and Natural Environments}{31}{subsection.3.5.2}%
+\contentsline {paragraph}{Knowledge Constructed from Authentic Field Situations}{31}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Importance for Agricultural Learning}{31}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4} Engagement of Young Farmers}{31}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Integration with Active and Playful Learning}{32}{subsection.3.5.5}%
+\contentsline {section}{\numberline {3.6}Digital Technologies}{32}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Role of Digital Technologies}{32}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Internet of Things (IoT) for Agriculture}{33}{subsection.3.6.2}%
+\contentsline {paragraph}{Real-time data collection (temperature, humidity, light, soil moisture):}{33}{subsection.3.6.2}%
+\contentsline {paragraph}{Environmental monitoring:}{33}{subsection.3.6.2}%
+\contentsline {paragraph}{Integration with learning systems:}{33}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Generative AI and Retrieval-Augmented Generation}{33}{subsection.3.6.3}%
+\contentsline {paragraph}{Generation of adapted learning content:}{34}{subsection.3.6.3}%
+\contentsline {paragraph}{Reduction of hallucination risks:}{34}{subsection.3.6.3}%
+\contentsline {paragraph}{Expert module for intelligent tutoring:}{34}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Atmospheric Adaptation}{34}{subsection.3.6.4}%
+\contentsline {paragraph}{Learning activities adapted to hyperlocal weather conditions:}{34}{subsection.3.6.4}%
+\contentsline {paragraph}{Connection between atmospheric conditions and agricultural decisions:}{34}{subsection.3.6.4}%
+\contentsline {paragraph}{Real-time adaptation:}{34}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Challenges}{35}{subsection.3.6.5}%
+\contentsline {section}{\numberline {3.7}Toward an Integrated Learning Approach}{35}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Synthesis of Learning Approaches}{35}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Proposed Integrated Model .}{36}{subsection.3.7.2}%
+\contentsline {section}{\numberline {3.8}Conclusion}{37}{section.3.8}%
+\contentsline {chapter}{\numberline {4}Design of Agricultural Training Services Based on Place-Based Learning}{38}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{38}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Pedagogical Foundations}{38}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Active Learning in Agriculture}{39}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Gamification for Engagement}{40}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Place-Based Learning Design Principles}{41}{subsection.4.2.3}%
+\contentsline {paragraph}{User Territorial Registration:}{42}{figure.caption.22}%
+\contentsline {paragraph}{Contextualized Content:}{43}{figure.caption.22}%
+\contentsline {paragraph}{Learning from Real Field Situations:}{43}{figure.caption.22}%
+\contentsline {paragraph}{Valorization of Local Agricultural Knowledge:}{44}{figure.caption.22}%
+\contentsline {paragraph}{Local Language Integration:}{44}{figure.caption.22}%
+\contentsline {section}{\numberline {4.3}Design of Agricultural Training Services}{45}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Farmer Profiles and Needs}{45}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Platform Services}{46}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Design of Gamified Learning Experience}{48}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Motivation Mechanisms}{49}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Game Elements}{49}{subsection.4.4.2}%
+\contentsline {paragraph}{Domain 1 --- Engagement \& Reward.}{50}{table.caption.24}%
+\contentsline {paragraph}{Domain 2 --- Challenge System.}{50}{table.caption.24}%
+\contentsline {paragraph}{Domain 3 --- Alert \& Risk Level System.}{50}{table.caption.24}%
+\contentsline {paragraph}{Domain 4 --- Social \& Progression.}{51}{table.caption.24}%
+\contentsline {section}{\numberline {4.5}Atmospheric Adaptation and Weather-Aware Learning}{51}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Integration of Hyperlocal Weather Conditions}{51}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Weather-Adapted Learning Challenges}{52}{subsection.4.5.2}%
+\contentsline {section}{\numberline {4.6}Conceptual Model of the Solution}{52}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Learning Ecosystem}{52}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Interaction Model}{53}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}System Architecture}{55}{subsection.4.6.3}%
+\contentsline {section}{\numberline {4.7}Conclusion}{56}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Implementation of a Place-Based Mobile Learning System for Smart Agriculture}{57}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{57}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Conceptual Analysis}{57}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Functional Analysis}{57}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Static Analysis}{58}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}UX Design Process}{59}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Mobile App Design Process}{60}{subsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.1.1}Sketching}{60}{subsubsection.5.3.1.1}%
+\contentsline {subsubsection}{\numberline {5.3.1.2}Wireframing}{61}{subsubsection.5.3.1.2}%
+\contentsline {subsubsection}{\numberline {5.3.1.3}Storyboards}{61}{subsubsection.5.3.1.3}%
+\contentsline {subsection}{\numberline {5.3.2}Mobile App Demonstration}{62}{subsection.5.3.2}%
+\contentsline {paragraph}{Territorial Registration}{62}{subsection.5.3.2}%
+\contentsline {paragraph}{Home Dashboard}{63}{figure.caption.33}%
+\contentsline {paragraph}{Challenge and Quiz Interface}{64}{figure.caption.34}%
+\contentsline {paragraph}{Seeking Help }{65}{figure.caption.35}%
+\contentsline {paragraph}{Community Exchange Space}{66}{figure.caption.36}%
+\contentsline {paragraph}{Weather and Environmental Awareness}{68}{figure.caption.37}%
+\contentsline {paragraph}{User Profile and Progress Tracking}{68}{figure.caption.38}%
+\contentsline {section}{\numberline {5.4}System Implementation}{69}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Technologies Used}{69}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Deployment Architecture}{70}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Conclusion}{70}{section.5.5}%
+\contentsline {chapter}{General Conclusion}{72}{chapter*.41}%
